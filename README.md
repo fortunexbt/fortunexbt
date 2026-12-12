@@ -2,7 +2,7 @@
 
 I build [Archon](https://github.com/archonHL/archon), a public research desk for trading strategies, and [MUTX](https://github.com/mutx-dev/mutx-dev), the infrastructure I use to run and supervise agents.
 
-<a href="https://archon.quest/desk/"><img width="49%" src="./assets/archon.gif" alt="Archon moving from submitted strategies to simulated trials on live prices"></a> <a href="https://github.com/mutx-dev/mutx-dev"><img width="49%" src="./assets/mutx.gif" alt="Inspecting the budget and stopping a run in MUTX"></a>
+<a href="https://archon.quest/desk/"><img width="49%" src="./assets/archon-desk.gif" alt="Archon moving from submitted strategies to simulated trials on live prices"></a> <a href="https://github.com/mutx-dev/mutx-dev"><img width="49%" src="./assets/mutx.gif" alt="Inspecting the budget and stopping a run in MUTX"></a>
 
 **[Archon](https://archon.quest/desk/)** tests ideas on market data they haven’t seen. You can follow a simulated portfolio on live Hyperliquid prices, inspect fees and compare it with holding the same assets. [Source](https://github.com/archonHL/archon)
 
