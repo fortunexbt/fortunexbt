@@ -21,7 +21,7 @@
     "boundary-bench": {"name": "BoundaryBench", "ground": "#26261f", "ink": "#ffd54a", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.5781, 0.2437, 0.3828]}},
     "switchyard": {"name": "Switchyard", "ground": "#c3271f", "ink": "#ffffff", "tile": "square", "cut": {"at": 1.2, "for": 5.5, "crop": [0.3516, 0.0875, 0.3125]}},
     "ambient-relay": {"name": "Ambient Relay", "ground": "#a9b8a5", "ink": "#141c12", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.3125, 0.1125, 0.3438]}},
-    "tumble-bay": {"name": "Fortune’s Mod (2027)", "ground": "#8fc3d4", "ink": "#0b2028", "tile": "wide", "crf": 44, "cut": {"at": 0, "for": 5.6, "crop": [0.1484, 0.075, 0.7422]}},
+    "tumble-bay": {"name": "Fortune’s Mod (2027)", "ground": "#8fc3d4", "ink": "#0b2028", "tile": "wide", "crf": 46, "cut": {"at": 0, "for": 4.6, "crop": [0.1484, 0.075, 0.7422]}},
     "breakwater": {"name": "Breakwater Station", "ground": "#a8431f", "ink": "#ffffff", "tile": "wide", "crf": 44, "cut": {"at": 0, "for": 3.6, "crop": [0.0625, 0.025, 0.8984]}},
     "offbeat": {"name": "Offbeat", "ground": "#d8c7ec", "ink": "#221733", "tile": "tall", "cut": {"at": 0, "for": 4.7, "crop": [0.3711, 0.0563, 0.2578]}},
     "solar-drift": {"name": "Solar Drift", "ground": "#0d212b", "ink": "#ffcf87", "tile": "tall", "cut": {"at": 0, "for": 6, "crop": [0.0312, 0.1125, 0.3125]}},
