@@ -2,7 +2,11 @@
 """Cut the README media from the project recordings.
 
     media/build.py <recordings-dir> [name ...]   encode and update README.md ("film" is the opening)
+    media/build.py --readme                      only redraw the film and walls in README.md
     media/build.py --check                       verify links, leftovers and byte budgets
+
+README.md marks each wall with <!-- wall a b | c --> ... <!-- /wall -->: clips in order, rows split by |.
+A project with no "cut" in projects.json shows as a closed spine: its colour and name, no clip.
 
 Recordings live at <recordings-dir>/<clip>/, as master.mp4 or wide.mp4. projects.json says which part of each to use.
 Output names carry a content hash because GitHub's image proxy caches by URL.
@@ -22,7 +26,8 @@ FPS = 60
 PRESET = 5
 # Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
 TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
-         'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240))}
+         'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240)), 'half': ((846, 530), (360, 226))}
+WIDTHS = {1692: '100%', 1128: '66.66%', 846: '50%', 564: '33.33%'}
 BAR = ((88, 42, 26), (50, 25, 12))  # height, type size and left inset of a tile's name
 
 
@@ -78,6 +83,7 @@ def tile(recordings, clip, phone, out):
 def film(recordings, phone, out):
     """A shelf of project spines. Each opens in turn, sideways on desktop and downwards on phones."""
     names = [shot['clip'] for shot in FILM['shots']]
+    opening_order = [i for i, shot in enumerate(FILM['shots']) if 'at' in shot]  # the rest stay closed
     count = len(names)
     spine = 56 if phone else 80
     breadth, length = (720, 400 + spine * count) if phone else (846, 1692)
@@ -105,13 +111,14 @@ def film(recordings, phone, out):
     width, height = (breadth, length) if phone else (length, breadth)
     encoder = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
                                 '-vf', 'scale=out_color_matrix=bt709:out_range=tv', *map(str, av1(FILM['crf'][phone])), str(out)], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    first = frames(FILM['shots'][0])
+    first = frames(FILM['shots'][opening_order[0]])
     opening = [next(first).copy() for _ in range(move)]  # shown as the film wraps round
     current = first
     canvas = np.empty((length, breadth, 3), np.uint8)
-    for index in range(count):
-        following = (index + 1) % count
-        upcoming = iter(opening) if following == 0 else frames(FILM['shots'][following])
+    for turn, index in enumerate(opening_order):
+        last = turn == len(opening_order) - 1
+        following = opening_order[0 if last else turn + 1]
+        upcoming = iter(opening) if last else frames(FILM['shots'][following])
         for t in range(step):
             progress = max(0, (t - hold + 1) / move)
             progress = 4 * progress ** 3 if progress < .5 else 1 - (2 - 2 * progress) ** 3 / 2
@@ -129,7 +136,7 @@ def film(recordings, phone, out):
                     canvas[y:y + extent] = frame[start:start + extent]
                     y += extent
             encoder.stdin.write((canvas if phone else canvas.transpose(1, 0, 2)).tobytes())
-        current = upcoming if following else None
+        current = upcoming
     encoder.stdin.close()
     if encoder.wait():
         raise RuntimeError('film encode failed')
@@ -137,27 +144,64 @@ def film(recordings, phone, out):
 
 def publish(name, suffix, data):
     file = f'{name}.{hashlib.sha256(data).hexdigest()[:8]}{suffix}'
-    pattern = re.compile(rf'(?<![\w-]){re.escape(name)}\.(?:[0-9a-f]{{8}}|new){re.escape(suffix)}')
-    for old in ASSETS.iterdir():
-        if pattern.fullmatch(old.name):
-            old.unlink()
+    for old in published(name):
+        if old.endswith(suffix) and old.count('.') == suffix.count('.') + 1:
+            (ASSETS / old).unlink()
     (ASSETS / file).write_bytes(data)
-    README.write_text(pattern.sub(file, README.read_text()))
     print(f'{len(data) / 1000:7.0f} kB  {file}', flush=True)
+
+
+def published(name):
+    return sorted(p.name for p in ASSETS.iterdir() if re.fullmatch(rf'{re.escape(name)}\.[0-9a-f]{{8}}(\.phone)?\.(avif|webp)', p.name))
+
+
+def picture(name, alt, width):
+    files = {re.sub(r'^.*?\.[0-9a-f]{8}', '', file): f'./assets/{file}' for file in published(name)}
+    motion = '(prefers-reduced-motion: no-preference)'
+    sources = [('.phone.avif', f'(max-width: 640px) and {motion}'), ('.avif', motion), ('.phone.webp', '(max-width: 640px)')]
+    kinds = {'.avif': ' type="image/avif"', '.webp': ''}
+    return ('<picture>' + ''.join(f'<source media="{media}"{kinds[suffix[-5:]]} srcset="{files[suffix]}">' for suffix, media in sources if suffix in files)
+            + f'<img align="top" width="{width}" src="{files[".webp"]}" alt="{alt}"></picture>')
+
+
+def wall(match):
+    def tile_link(clip):
+        project = PROJECTS[clip]
+        return f'<a href="{project["link"]}">{picture(clip, project["name"], WIDTHS[TILES[project["tile"]][0][0]])}</a>'
+    rows = [''.join(map(tile_link, row.split())) for row in match[1].split('|')]
+    return f'<!-- wall {match[1].strip()} -->\n\n{"<br>".join(rows)}\n\n<!-- /wall -->'
+
+
+def write_readme():
+    text = re.sub(r'<!-- wall (.*?) -->.*?<!-- /wall -->', wall, README.read_text(), flags=re.S)
+    opening = f'<a href="{FILM["link"]}">{picture("film", FILM["alt"], "100%")}</a>'
+    README.write_text(re.sub(r'<!-- film -->.*?<!-- /film -->', f'<!-- film -->\n\n{opening}\n\n<!-- /film -->', text, flags=re.S))
+
+
+def closed_spine(clip):
+    for size, bar, phone, suffix in zip(TILES[PROJECTS[clip]['tile']], BAR, (0, 1), ('.webp', '.phone.webp')):
+        with tempfile.NamedTemporaryFile(suffix='.webp') as out:
+            name_plate(PROJECTS[clip], (size[0], bar[0]), *bar[1:], phone).save(out.name, lossless=True)
+            publish(clip, suffix, pathlib.Path(out.name).read_bytes())
 
 
 def build(recordings, names):
     ASSETS.mkdir(exist_ok=True)
-    for name in names or ['film', *(clip for clip in PROJECTS if 'cut' in PROJECTS[clip])]:
+    for name in names or ['film', *PROJECTS]:
+        if name != 'film' and 'cut' not in PROJECTS[name]:
+            for old in published(name):
+                (ASSETS / old).unlink()
+            closed_spine(name)
+            continue
         with tempfile.TemporaryDirectory() as tmp:
             for phone, suffix in ((0, '.avif'), (1, '.phone.avif')):
                 out = pathlib.Path(tmp) / f'clip{suffix}'
                 film(recordings, phone, out) if name == 'film' else tile(recordings, name, phone, out)
                 publish(name, suffix, out.read_bytes())
-                if name == 'film' or not phone:
-                    still = pathlib.Path(tmp) / 'still.webp'
-                    ffmpeg('-i', out, '-map', '0:v:0', '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, still)
-                    publish(name, suffix.replace('avif', 'webp'), still.read_bytes())
+                still = pathlib.Path(tmp) / 'still.webp'
+                ffmpeg('-i', out, '-map', '0:v:0', '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, still)
+                publish(name, suffix.replace('avif', 'webp'), still.read_bytes())
+    write_readme()
 
 
 def check():
@@ -175,4 +219,6 @@ if __name__ == '__main__':
         check()
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if sys.argv[1:] == ['--readme']:
+        sys.exit(write_readme())
     build(pathlib.Path(sys.argv[1]), sys.argv[2:])
