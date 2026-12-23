@@ -11,7 +11,7 @@
     {"clip": "ckitty"}
   ]},
   "projects": {
-    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "link": "https://archon.quest/desk", "tile": "full"},
+    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "link": "https://archon.quest/", "tile": "full"},
     "mutx": {"name": "MUTX", "ground": "#ff5c26", "ink": "#1a0a03", "link": "https://mutx.dev/", "tile": "wide"},
     "radura": {"name": "Radura", "ground": "#b9d58c", "ink": "#14240c", "link": "https://fortunexbt.com/#radura", "tile": "tall"},
     "bollard": {"name": "Bollard", "ground": "#17618f", "ink": "#ffffff", "link": "https://getbollard.pages.dev/", "tile": "wide"},

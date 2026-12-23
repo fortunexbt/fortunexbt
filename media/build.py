@@ -210,6 +210,7 @@ def check():
     phone, desktop = (sum((ASSETS / f).stat().st_size for f in linked & present if f.endswith('.avif') and ('.phone.' in f) == want) for want in (True, False))
     print(f'phone {phone / 1000:.0f} kB, desktop {desktop / 1000:.0f} kB')
     problems = [f'missing: {f}' for f in linked - present] + [f'unused: {f}' for f in present - linked]
+    problems += [f'carries an AI credit: {f}' for f in present if re.search(rb'c2pa|anthropic|claude', (ASSETS / f).read_bytes(), re.I)]
     problems += ['phone media over budget'] * (phone > PHONE_BUDGET) + ['desktop media over budget'] * (desktop > DESKTOP_BUDGET)
     sys.exit('\n'.join(problems))
 
