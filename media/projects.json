@@ -1,6 +1,6 @@
 {
-  "film": {"link": "https://fortunexbt.com", "alt": "A shelf of projects by fortunexbt. One after another slides open to show it running", "hold": 1.6, "move": 0.6, "crf": [46, 62], "shots": [
-    {"clip": "archon"},
+  "film": {"link": "https://fortunexbt.com", "alt": "A shelf of projects by fortunexbt. One after another slides open to show it running", "hold": 1.6, "move": 0.6, "crf": [52, 63], "shots": [
+    {"clip": "archon", "at": 1.7, "crop": [0.0234, 0.1, 0.6406], "phone": [0.1172, 0.1187, 0.7812]},
     {"clip": "mutx"},
     {"clip": "radura"},
     {"clip": "bollard", "at": 2.2, "crop": [0.3008, 0.035, 0.5391], "phone": [0.3008, 0.0375, 0.5391]},
@@ -11,7 +11,7 @@
     {"clip": "ckitty", "at": 0, "crop": [0.6094, 0.1375, 0.3594], "phone": [0.6016, 0.1875, 0.375]}
   ]},
   "projects": {
-    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "link": "https://archon.quest/", "tile": "full"},
+    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "link": "https://archon.quest/", "tile": "full", "cut": {"at": 0, "for": 3.06, "crop": [0.0156, 0.135, 0.9688]}, "crf": 56},
     "mutx": {"name": "MUTX", "ground": "#ff5c26", "ink": "#1a0a03", "link": "https://mutx.dev/", "tile": "half"},
     "radura": {"name": "Radura", "ground": "#b9d58c", "ink": "#14240c", "link": "https://fortunexbt.com/#radura", "tile": "tall"},
     "bollard": {"name": "Bollard", "ground": "#17618f", "ink": "#ffffff", "link": "https://getbollard.pages.dev/", "tile": "wide", "cut": {"at": 0, "for": 6.95, "crop": [0.2891, 0.035, 0.6875]}},
