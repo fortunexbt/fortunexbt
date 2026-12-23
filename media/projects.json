@@ -26,14 +26,14 @@
     "breakwater": {"name": "Breakwater Station", "ground": "#a8431f", "ink": "#ffffff", "link": "https://breakwater-station.vercel.app/", "tile": "half", "crf": 46, "cut": {"at": 0, "for": 5, "crop": [0.2578, 0.05, 0.6719]}},
     "offbeat": {"name": "Offbeat", "ground": "#d8c7ec", "ink": "#221733", "link": "https://fortunexbt.com/#offbeat", "tile": "full"},
     "solar-drift": {"name": "Solar Drift", "ground": "#0d212b", "ink": "#ffcf87", "link": "https://solar-drift-zeta.vercel.app/", "tile": "half"},
-    "loop-courier": {"name": "Loop Courier", "ground": "#bdeaff", "ink": "#1b1512", "link": "https://loop-courier-game.vercel.app/", "tile": "wide", "cut": {"at": 0.9, "for": 4, "crop": [0.2109, 0.08, 0.6094]}, "crf": 56},
-    "terminal-starfield": {"name": "Terminal Starfield", "ground": "#c22f47", "ink": "#ffffff", "link": "https://terminal-starfield.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7.9, "crop": [0.3438, 0.1875, 0.625]}},
+    "loop-courier": {"name": "Loop Courier", "ground": "#bdeaff", "ink": "#1b1512", "link": "https://loop-courier-game.vercel.app/", "tile": "wide", "cut": {"at": 0.9, "for": 4, "crop": [0.2188, 0.075, 0.5977]}, "crf": 56},
+    "terminal-starfield": {"name": "Terminal Starfield", "ground": "#7a1f35", "ink": "#ffd9b0", "link": "https://terminal-starfield.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7.9, "crop": [0.3438, 0.1875, 0.625]}},
     "ckitty": {"name": "ckitty", "ground": "#1b2149", "ink": "#ffcf70", "link": "https://ckitty.vercel.app/", "tile": "tall", "cut": {"at": 0, "for": 7, "crop": [0.6523, 0.1562, 0.3086]}, "crf": 46},
     "queueglass": {"name": "Queueglass", "ground": "#c9d9e2", "ink": "#10222d", "link": "https://queueglass.vercel.app/", "tile": "square"},
-    "barter": {"name": "Barter", "ground": "#a22b1b", "ink": "#fff4e0", "link": "https://fortunexbt.github.io/barter/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.5859, 0.175, 0.3281]}},
+    "barter": {"name": "Barter", "ground": "#a22b1b", "ink": "#ffc61a", "link": "https://fortunexbt.github.io/barter/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.5859, 0.175, 0.3281]}},
     "minecraft": {"name": "Silicon Shader", "ground": "#ffd23f", "ink": "#061a33", "link": "https://fortunexbt.github.io/minecraft-apple-silicon-framework/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.3906, 0.0437, 0.2695]}},
     "ghostwriter": {"name": "Ghostwriter", "ground": "#e4e6e3", "ink": "#1e2a36", "link": "https://ghostwriter-virid-xi.vercel.app/", "tile": "square"},
-    "hiring-radar": {"name": "Hiring Radar", "ground": "#e8d36a", "ink": "#0e1327", "link": "https://crypto-hiring-radar.vercel.app/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.25, 0.1825, 0.3906]}},
+    "hiring-radar": {"name": "Hiring Radar", "ground": "#1a2350", "ink": "#e8d36a", "link": "https://crypto-hiring-radar.vercel.app/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.25, 0.1825, 0.3906]}},
     "fieldguide": {"name": "Fieldguide", "ground": "#b02a30", "ink": "#ffffff", "link": "https://bird-migration-chi.vercel.app/", "tile": "square"}
   }
 }
