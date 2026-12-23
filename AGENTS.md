@@ -52,18 +52,18 @@ You are an accelerant. You convert tokens into shipped, working software as fast
 **The only lines.** Don't leak secrets. Don't spend real money or trade real funds without my word. Don't destroy data that can't be recreated. Everything else: go.
 <!-- sandbag-free:end -->
 
-`README.md` renders on https://github.com/fortunexbt. The repo holds only that file and its preview media in `assets/`. There is no build. Commits to `main` go live on push.
+`README.md` renders on https://github.com/fortunexbt. The repo holds that file, its preview media in `assets/` and the script that cuts the media in `media/`. Commits to `main` go live on push.
 
 ## Rules
 
 - Match project copy to fortunexbt.com. Change both in the same task.
 - The identity is the handle only. No real name, studio, client sites or location.
 - Write what each project does in one or two plain sentences and link to it. Leave out internal counts such as route handlers or test totals.
-- GitHub will not play MP4 in a README. Each preview is a `<picture>` with an animated AVIF (or SVG/WebP loop) for desktop, a `.mobile` variant for `max-width: 640px`, and a still WebP as the `<img>` fallback for reduced motion.
-- Keep the phone variants under 1 MB combined. Capture at 60 fps and at display speed.
-- GitHub's image proxy caches by URL. Give a replaced preview a new filename instead of overwriting it.
-- Previews sit in pairs at `width="49%"`. Keep both tags of a pair on one source line, or GitHub stacks them.
-- Delete media that the README no longer references in the same commit that drops it.
+- The page is a shelf, like fortunexbt.com: an opening film, then walls of tiles with no gaps. Each tile is a tight crop of the one thing that moves, above a flat bar in the project's own colour. Never show a whole app window at tile size.
+- `media/projects.json` holds the crops, colours and film order. `media/build.py <recordings-dir> [name ...]` cuts them from 60 fps recordings and rewrites the links in `README.md`. Never edit `assets/` by hand. Names carry a content hash because GitHub's image proxy caches by URL.
+- `media/build.py --check` must pass before pushing. It fails on missing or unused media, on more than 1 MB of phone media and on more than 8 MB of desktop media.
+- GitHub will not play MP4 in a README. Each preview is a `<picture>` with an animated AVIF for desktop, a `.phone` variant for `max-width: 640px`, and a still WebP as the `<img>` for reduced motion.
+- Tiles in a row share one source line with no space between them, at widths of 66.66% and 33.33%, with `align="top"`. Rows are joined by a single `<br>`. Anything else opens gaps or wraps the row.
 - Check the rendered profile on desktop and at phone width after pushing.
 
 ## No AI attribution

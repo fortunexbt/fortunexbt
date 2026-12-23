@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Cut the README media from the project recordings.
+
+    media/build.py <recordings-dir> [name ...]   encode and update README.md ("film" is the opening)
+    media/build.py --check                       verify links, leftovers and byte budgets
+
+Recordings live at <recordings-dir>/<clip>/, as master.mp4 or wide.mp4. projects.json says which part of each to use.
+Output names carry a content hash because GitHub's image proxy caches by URL.
+Needs ffmpeg with SVT-AV1, numpy and Pillow.
+"""
+import hashlib, json, pathlib, re, subprocess, sys, tempfile
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ASSETS, README = ROOT / 'assets', ROOT / 'README.md'
+CONFIG = json.loads((ROOT / 'media/projects.json').read_text())
+PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
+PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 8_000_000
+FPS = 60
+PRESET = 5
+# Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
+TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
+         'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240))}
+BAR = ((88, 42, 26), (50, 25, 12))  # height, type size and left inset of a tile's name
+
+
+def ffmpeg(*args, **kwargs):
+    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', *map(str, args)], check=True, **kwargs)
+
+
+def av1(crf):
+    return ('-c:v', 'libsvtav1', '-preset', PRESET, '-crf', crf, '-svtav1-params', 'tune=0', '-pix_fmt', 'yuv420p',
+            '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-map_metadata', -1)
+
+
+def recording(recordings, clip):
+    return next(path for name in ('master.mp4', 'wide.mp4') if (path := recordings / clip / name).exists())
+
+
+def framed(crop, size):
+    """Crop [x, y, width] (fractions of the frame) to the shape of size and scale it."""
+    (x, y, width), (w, h) = crop, size
+    return f'crop=iw*{width}:iw*{width}*{h}/{w}:iw*{x}:ih*{y},scale={w}:{h}:flags=lanczos,setsar=1,fps={FPS}'
+
+
+def name_plate(project, size, type_size, inset, phone):
+    name = project.get('short', project['name']) if phone else project['name']
+    plate = Image.new('RGB', size, project['ground'])
+    font = ImageFont.truetype(ROOT / 'media/familjen.woff2', type_size)
+    font.set_variation_by_axes([600])
+    draw, x = ImageDraw.Draw(plate), inset
+    for i, letter in enumerate(name):  # Pillow has no letter-spacing
+        draw.text((x, size[1] / 2), letter, project['ink'], font, anchor='lm')
+        x += font.getlength(name[i:i + 2]) - font.getlength(name[i + 1:i + 2]) - .03 * type_size
+    return plate
+
+
+def tile(recordings, clip, phone, out):
+    project = PROJECTS[clip]
+    cut = project['cut']
+    size = TILES[project['tile']][phone]
+    bar, type_size, inset = BAR[phone]
+    blend, length = .25, cut['for']  # the end dissolves into the start, so a take loops without a jump
+    with tempfile.NamedTemporaryFile(suffix='.png') as plate:
+        name_plate(project, (size[0], bar), type_size, inset, phone).save(plate.name)
+        graph = (f'[0:v]{framed(cut["crop"], size)},setpts=PTS-STARTPTS,split[a][b];'
+                 f'[a]trim={blend}:{length},setpts=PTS-STARTPTS[body];[b]trim=0:{blend},setpts=PTS-STARTPTS[head];'
+                 f'[body][head]xfade=duration={blend}:offset={length - 2 * blend:.4f}[clip];'
+                 f'[clip]pad=iw:ih+{bar}[tall];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[plate];'
+                 f'[tall][plate]overlay=0:{size[1]}')
+        crf = project.get('crf', 36) + (project.get('phoneCrf', 8) if phone else 0)
+        ffmpeg('-ss', cut['at'], '-t', length, '-i', recording(recordings, clip), '-i', plate.name,
+               '-filter_complex', graph, *av1(crf), out, stderr=subprocess.PIPE)
+
+
+def film(recordings, phone, out):
+    """A shelf of project spines. Each opens in turn, sideways on desktop and downwards on phones."""
+    names = [shot['clip'] for shot in FILM['shots']]
+    count = len(names)
+    spine = 56 if phone else 80
+    breadth, length = (720, 400 + spine * count) if phone else (846, 1692)
+    room = length - spine * count
+    clip_size = (breadth, room) if phone else (room, breadth)
+    hold, move = round(FILM['hold'] * FPS), round(FILM['move'] * FPS)
+    step = hold + move
+    plates = []
+    for clip in names:
+        plate = name_plate(PROJECTS[clip], (breadth, spine), 27 if phone else 44, 16 if phone else 28, phone)
+        # Work along the shelf's own axis: desktop frames are transposed so both layouts stack downwards.
+        plates.append(np.asarray(plate) if phone else np.asarray(plate.rotate(90, expand=True)).transpose(1, 0, 2))
+
+    def frames(shot):
+        seconds = (step + move) / FPS
+        command = ['ffmpeg', '-v', 'error', '-nostdin', '-ss', str(shot['at']), '-t', str(seconds), '-i', str(recording(recordings, shot['clip'])),
+                   '-vf', framed(shot['phone'] if phone else shot['crop'], clip_size) + f',tpad=stop_mode=clone:stop_duration={seconds}',
+                   '-frames:v', str(step + move), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+        w, h = clip_size
+        with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+            while len(data := process.stdout.read(w * h * 3)) == w * h * 3:
+                frame = np.frombuffer(data, np.uint8).reshape(h, w, 3)
+                yield frame if phone else frame.transpose(1, 0, 2)
+
+    width, height = (breadth, length) if phone else (length, breadth)
+    encoder = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
+                                '-vf', 'scale=out_color_matrix=bt709:out_range=tv', *map(str, av1(FILM['crf'][phone])), str(out)], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    first = frames(FILM['shots'][0])
+    opening = [next(first).copy() for _ in range(move)]  # shown as the film wraps round
+    current = first
+    canvas = np.empty((length, breadth, 3), np.uint8)
+    for index in range(count):
+        following = (index + 1) % count
+        upcoming = iter(opening) if following == 0 else frames(FILM['shots'][following])
+        for t in range(step):
+            progress = max(0, (t - hold + 1) / move)
+            progress = 4 * progress ** 3 if progress < .5 else 1 - (2 - 2 * progress) ** 3 / 2
+            grown = round(room * progress)
+            shown = {index: (next(current), room - grown)}
+            if t >= hold:
+                shown[following] = (next(upcoming), grown)
+            y = 0
+            for i, plate in enumerate(plates):
+                canvas[y:y + spine] = plate
+                y += spine
+                if i in shown and shown[i][1]:
+                    frame, extent = shown[i]
+                    start = (room - extent) // 2
+                    canvas[y:y + extent] = frame[start:start + extent]
+                    y += extent
+            encoder.stdin.write((canvas if phone else canvas.transpose(1, 0, 2)).tobytes())
+        current = upcoming if following else None
+    encoder.stdin.close()
+    if encoder.wait():
+        raise RuntimeError('film encode failed')
+
+
+def publish(name, suffix, data):
+    file = f'{name}.{hashlib.sha256(data).hexdigest()[:8]}{suffix}'
+    pattern = re.compile(rf'(?<![\w-]){re.escape(name)}\.(?:[0-9a-f]{{8}}|new){re.escape(suffix)}')
+    for old in ASSETS.iterdir():
+        if pattern.fullmatch(old.name):
+            old.unlink()
+    (ASSETS / file).write_bytes(data)
+    README.write_text(pattern.sub(file, README.read_text()))
+    print(f'{len(data) / 1000:7.0f} kB  {file}', flush=True)
+
+
+def build(recordings, names):
+    ASSETS.mkdir(exist_ok=True)
+    for name in names or ['film', *(clip for clip in PROJECTS if 'cut' in PROJECTS[clip])]:
+        with tempfile.TemporaryDirectory() as tmp:
+            for phone, suffix in ((0, '.avif'), (1, '.phone.avif')):
+                out = pathlib.Path(tmp) / f'clip{suffix}'
+                film(recordings, phone, out) if name == 'film' else tile(recordings, name, phone, out)
+                publish(name, suffix, out.read_bytes())
+                if name == 'film' or not phone:
+                    still = pathlib.Path(tmp) / 'still.webp'
+                    ffmpeg('-i', out, '-map', '0:v:0', '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, still)
+                    publish(name, suffix.replace('avif', 'webp'), still.read_bytes())
+
+
+def check():
+    linked = set(re.findall(r'\./assets/([^"\s]+)', README.read_text()))
+    present = {p.name for p in ASSETS.iterdir()}
+    phone, desktop = (sum((ASSETS / f).stat().st_size for f in linked & present if f.endswith('.avif') and ('.phone.' in f) == want) for want in (True, False))
+    print(f'phone {phone / 1000:.0f} kB, desktop {desktop / 1000:.0f} kB')
+    problems = [f'missing: {f}' for f in linked - present] + [f'unused: {f}' for f in present - linked]
+    problems += ['phone media over budget'] * (phone > PHONE_BUDGET) + ['desktop media over budget'] * (desktop > DESKTOP_BUDGET)
+    sys.exit('\n'.join(problems))
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--check']:
+        check()
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    build(pathlib.Path(sys.argv[1]), sys.argv[2:])

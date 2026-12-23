@@ -1,0 +1,38 @@
+{
+  "film": {"hold": 1.35, "move": 0.6, "crf": [44, 56], "shots": [
+    {"clip": "archon", "at": 0, "crop": [0.282, 0.0, 0.718], "phone": [0.1406, 0.0625, 0.8594]},
+    {"clip": "mutx", "at": 0, "crop": [0.0, 0.0, 0.718], "phone": [0.0, 0.075, 0.9375]},
+    {"clip": "bollard", "at": 0, "crop": [0.3828, 0.075, 0.6172], "phone": [0.4375, 0.0, 0.5625]},
+    {"clip": "tablebeam", "at": 1.5, "crop": [0.0078, 0.1875, 0.5938], "phone": [0.0078, 0.2125, 0.7031]},
+    {"clip": "tumble-bay", "at": 0, "crop": [0.1641, 0.075, 0.6719], "phone": [0.0781, 0.125, 0.8438]},
+    {"clip": "breakwater", "at": 0.4, "crop": [0.2578, 0.0125, 0.7031], "phone": [0.1562, 0.025, 0.8125]},
+    {"clip": "offbeat", "at": 0.2, "crop": [0.3281, 0.025, 0.3438], "phone": [0.3047, 0.05, 0.3906]},
+    {"clip": "solar-drift", "at": 1.6, "crop": [0.3438, 0.2375, 0.3438], "phone": [0.3281, 0.25, 0.4062]},
+    {"clip": "ckitty", "at": 2.5, "crop": [0.3125, 0.2875, 0.3281], "phone": [0.2969, 0.3125, 0.375]}
+  ]},
+  "projects": {
+    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "tile": "full", "cut": {"at": 0, "for": 5.5, "crop": [0.0, 0.05, 1.0]}},
+    "mutx": {"name": "MUTX", "ground": "#ff5c26", "ink": "#1a0a03", "tile": "wide", "cut": {"at": 0, "for": 2, "crop": [0.0, 0.0, 1.0]}},
+    "bollard": {"name": "Bollard", "ground": "#17618f", "ink": "#ffffff", "tile": "tall", "cut": {"at": 0, "for": 6.3, "crop": [0.5391, 0.025, 0.4375]}},
+    "tablebeam": {"name": "Tablebeam", "ground": "#ffdf3d", "ink": "#1d1a05", "tile": "full", "cut": {"at": 0.5, "for": 5, "crop": [0.0078, 0.1875, 0.7812]}},
+    "fieldwork": {"name": "Fieldwork plugins", "ground": "#d9dbd4", "ink": "#1b1d19", "tile": "square", "cut": {"at": 0.5, "for": 4, "crop": [0.0156, 0.0375, 0.3438]}},
+    "world-watch": {"name": "World Watch", "ground": "#b9cedd", "ink": "#0f2230", "tile": "square", "cut": {"at": 0, "for": 3.5, "crop": [0.4688, 0.225, 0.3438]}},
+    "render-studio": {"name": "Render Studio", "ground": "#d8c3a2", "ink": "#2a1e0d", "tile": "square", "cut": {"at": 0.5, "for": 4, "crop": [0.1406, 0.2, 0.4062]}},
+    "boundary-bench": {"name": "BoundaryBench", "ground": "#26261f", "ink": "#ffd54a", "tile": "square", "cut": {"at": 1.2, "for": 2.8, "crop": [0.6172, 0.175, 0.3125]}},
+    "switchyard": {"name": "Switchyard", "ground": "#c3271f", "ink": "#ffffff", "tile": "square", "cut": {"at": 0.8, "for": 3.5, "crop": [0.375, 0.075, 0.2812]}},
+    "ambient-relay": {"name": "Ambient Relay", "ground": "#a9b8a5", "ink": "#141c12", "tile": "square", "cut": {"at": 0.5, "for": 4, "crop": [0.375, 0.075, 0.4375]}},
+    "tumble-bay": {"name": "Fortune’s Mod (2027)", "ground": "#8fc3d4", "ink": "#0b2028", "tile": "wide", "crf": 42, "cut": {"at": 0, "for": 2.9, "crop": [0.0508, 0.0875, 0.8984]}},
+    "breakwater": {"name": "Breakwater Station", "ground": "#a8431f", "ink": "#ffffff", "tile": "wide", "crf": 44, "cut": {"at": 0, "for": 3.6, "crop": [0.0625, 0.025, 0.8984]}},
+    "offbeat": {"name": "Offbeat", "ground": "#d8c7ec", "ink": "#221733", "tile": "tall", "cut": {"at": 0, "for": 4.7, "crop": [0.3711, 0.0563, 0.2578]}},
+    "solar-drift": {"name": "Solar Drift", "ground": "#0d212b", "ink": "#ffcf87", "tile": "tall", "cut": {"at": 1.4, "for": 5.6, "crop": [0.3672, 0.25, 0.2672]}},
+    "loop-courier": {"name": "Loop Courier", "ground": "#f1e2a0", "ink": "#152138", "tile": "square", "cut": {"at": 1, "for": 4.5, "crop": [0.3125, 0.1, 0.4062]}},
+    "terminal-starfield": {"name": "Terminal Starfield", "ground": "#06090f", "ink": "#6fe3d6", "tile": "square", "cut": {"at": 0, "for": 5, "crop": [0.2578, 0.3, 0.3281]}},
+    "ckitty": {"name": "ckitty", "ground": "#33210f", "ink": "#ffc65c", "tile": "square", "cut": {"at": 0, "for": 6, "crop": [0.3438, 0.3, 0.25]}},
+    "queueglass": {"name": "Queueglass", "ground": "#c9d9e2", "ink": "#10222d", "tile": "square", "cut": {"at": 0.5, "for": 3, "crop": [0.0781, 0.3625, 0.2891]}},
+    "barter": {"name": "Barter", "ground": "#1d2330", "ink": "#e9ecef", "tile": "square", "cut": {"at": 1.5, "for": 5, "crop": [0.0469, 0.15, 0.5312]}},
+    "minecraft": {"name": "Minecraft on Apple silicon", "short": "Minecraft", "ground": "#5f9fe0", "ink": "#06182c", "tile": "square", "cut": {"at": 0.3, "for": 3.5, "crop": [0.0234, 0.175, 0.3438]}},
+    "ghostwriter": {"name": "Ghostwriter", "ground": "#e4e6e3", "ink": "#1e2a36", "tile": "square", "cut": {"at": 0.5, "for": 5, "crop": [0.5312, 0.05, 0.3281]}},
+    "hiring-radar": {"name": "Hiring Radar", "ground": "#f0904c", "ink": "#241003", "tile": "square", "cut": {"at": 0, "for": 3.3, "crop": [0.0391, 0.1938, 0.2031]}},
+    "fieldguide": {"name": "Fieldguide", "ground": "#b02a30", "ink": "#ffffff", "tile": "square", "cut": {"at": 0.5, "for": 3.3, "crop": [0.3125, 0.025, 0.375]}}
+  }
+}
