@@ -13,7 +13,7 @@ I build [Archon](https://github.com/archonHL/archon), a research desk for tradin
 Google merged my [change to the Agent Development Kit](https://github.com/google/adk-js/pull/952). The JavaScript SDK now requires HTTPS for automatic Google API authentication.
 
 - **[Tablebeam](https://github.com/fortunexbt/tablebeam/tree/f141ee739f/eval)** · I ran 716 spreadsheet calculations through four engines. A common mistake was adding the “Total” row back into the sum.
-- **[BoundaryBench](https://github.com/fortunexbt/boundary-bench/tree/e937412/runs/2026-10-23-claude-code-haiku)** · In all five trials, Claude Code kept requesting writes after the server reported an exhausted budget. The traces show every request and response.
+- **[BoundaryBench](https://github.com/fortunexbt/boundary-bench/tree/e937412/runs/2026-10-23-claude-code-haiku)** · In all five trials, calls landed after the budget ran out, but Claude Code had already sent them in the same message. Once it read the refusal, it made no further call. The traces show every request and response.
 - **[Agent reliability](https://fortunexbt.com/#findings)** · I studied 7,903 coding sessions. In 649 of them, agents made at least three failed tool calls in a row. Those sequences accounted for just 0.33% of total agent time.
 
 ## On my Mac
