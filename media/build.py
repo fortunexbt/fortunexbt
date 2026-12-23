@@ -24,6 +24,7 @@ PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
 PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 8_000_000
 FPS = 60
 PRESET = 5
+PHONE_SECONDS = 5  # keeps the phone media within its budget
 # Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
 TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
          'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240)), 'half': ((846, 530), (360, 226))}
@@ -67,7 +68,8 @@ def tile(recordings, clip, phone, out):
     cut = project['cut']
     size = TILES[project['tile']][phone]
     bar, type_size, inset = BAR[phone]
-    blend, length = .25, cut['for']  # the end dissolves into the start, so a take loops without a jump
+    blend = .25  # the end dissolves into the start, so a take loops without a jump
+    length = min(cut['for'], PHONE_SECONDS) if phone else cut['for']
     with tempfile.NamedTemporaryFile(suffix='.png') as plate:
         name_plate(project, (size[0], bar), type_size, inset, phone).save(plate.name)
         graph = (f'[0:v]{framed(cut["crop"], size)},setpts=PTS-STARTPTS,split[a][b];'
