@@ -1,12 +1,12 @@
 **[fortunexbt.com](https://fortunexbt.com)** &nbsp; [Writing](https://fortunexbt.substack.com/) &nbsp; [X](https://x.com/fortunexbt) &nbsp; [Telegram](https://t.me/fortunexbt)
 
-I build [Archon](https://github.com/archonHL/archon), a public research desk for trading strategies, and [MUTX](https://mutx.dev/), a Mac app that cleans up the worktrees, temp folders and caches coding agents leave behind.
+I build [Archon](https://github.com/archonHL/archon), a research desk for trading strategies, and [MUTX](https://mutx.dev/), a Mac app that finds what is filling your disk and clears it.
 
 <a href="https://archon.quest/desk/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="./assets/archon.mobile.svg"><source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="./assets/archon.svg"><img width="49%" src="./assets/archon.webp" alt="Archon moving from submitted strategies to simulated trials on live prices"></picture></a> <a href="https://mutx.dev/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/mutx.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/mutx.avif"><img width="49%" src="./assets/mutx.webp" alt="MUTX listing the coding agents and project folders it found on a Mac, with 45 GB ready to tidy"></picture></a>
 
-**[Archon](https://archon.quest/desk/)** tests ideas on market data they haven’t seen. You can follow a simulated portfolio on live Hyperliquid prices, inspect fees and compare it with holding the same assets. [Source](https://github.com/archonHL/archon)
+**[Archon](https://archon.quest/desk)** has agents propose trading strategies and tests them on prices they haven’t seen, counting every attempt. What survives becomes one portfolio, traded across individual Hyperliquid accounts. [Verifier](https://github.com/archonHL/archon)
 
-**[MUTX](https://mutx.dev/)** removes what Codex, Claude Code and other agents leave behind: worktrees whose work already landed, abandoned /tmp workspaces, test folders and caches. It uses fixed rules instead of a model, skips anything still in use and can undo every step. [Source](https://github.com/mutx-dev/mutx-dev)
+**[MUTX](https://mutx.dev/)** shows what is filling your Mac and clears it in one press: old builds, caches and the worktrees coding agents leave behind. Fixed rules decide, with no AI model. [Code](https://github.com/mutx-dev/mutx-dev)
 
 ## Research and contributions
 
@@ -20,7 +20,7 @@ Google merged my [change to the Agent Development Kit](https://github.com/google
 
 <a href="https://github.com/fortunexbt/bollard"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/bollard.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/bollard.avif"><img width="49%" src="./assets/bollard.webp" alt="Bollard 4 showing servers, local sites, sessions and projects in the Mac menu bar"></picture></a> <a href="https://tablebeam-eight.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/webp" srcset="./assets/tablebeam.mobile.loop.webp"><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="./assets/tablebeam.loop.webp"><img width="49%" src="./assets/tablebeam.webp" alt="Tablebeam calculating average penguin mass and highlighting the source rows"></picture></a>
 
-When I lose track of a server, [Bollard](https://github.com/fortunexbt/bollard/releases/latest) shows me which project started it, right in the Mac menu bar. Version 4 adds local sites and the coding sessions behind them. [Tablebeam](https://github.com/fortunexbt/tablebeam) answers questions about spreadsheets and shows the rows behind each number.
+Which project is using port 5173? [Bollard](https://getbollard.pages.dev/) answers from the Mac menu bar, opens the site an agent is building and finds the jobs it left running. [Tablebeam](https://github.com/fortunexbt/tablebeam) answers questions about spreadsheets and shows the rows behind each number.
 
 ## Games
 
@@ -30,7 +30,7 @@ When I lose track of a server, [Bollard](https://github.com/fortunexbt/bollard/r
 
 <a href="https://fortunexbt.github.io/fortunes-mod/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tumble-bay.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tumble-bay.avif"><img width="49%" src="./assets/tumble-bay.webp" alt="A buggy launches its driver toward a bullseye"></picture></a> <a href="https://fortunexbt.github.io/solar-drift/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/solar-drift.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/solar-drift.avif"><img width="49%" src="./assets/solar-drift.webp" alt="A ship loops around a sun in Solar Drift"></picture></a>
 
-**[Fortune’s Mod (2027)](https://fortunexbt.github.io/fortunes-mod/)** is out. The buggy gets you up the ramp. Landing on the bullseye is your problem. Play solo or in split screen across five maps. [Stable v1.0.0](https://github.com/fortunexbt/fortunes-mod/releases/tag/v1.0.0)
+**[Fortune’s Mod (2027)](https://fortunexbt.github.io/fortunes-mod/)** is out. The buggy gets you up the ramp. Landing on the bullseye is your problem. Play 42 field tests across five maps, build a machine, or bring up to three friends online. [Stable v1.0.0](https://github.com/fortunexbt/fortunes-mod/releases/tag/v1.0.0)
 
 In [Solar Drift](https://fortunexbt.github.io/solar-drift/), you capture stars by crossing your own wake.
 
