@@ -1,48 +1,106 @@
+<!-- film -->
+
+<a href="https://fortunexbt.com"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/film.5f9d2bde.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/film.7f2f4dec.avif"><source media="(max-width: 640px)" srcset="./assets/film.05d27097.phone.webp"><img align="top" width="100%" src="./assets/film.cba4c940.webp" alt="A shelf of projects by fortunexbt. One after another slides open to show it running"></picture></a>
+
+<!-- /film -->
+
+I build trading research, Mac apps, developer tools and games. The open tiles are recorded from the running projects, and every name is a link.
+
 **[fortunexbt.com](https://fortunexbt.com)** &nbsp; [Writing](https://fortunexbt.substack.com/) &nbsp; [X](https://x.com/fortunexbt) &nbsp; [Telegram](https://t.me/fortunexbt)
 
-I build [Archon](https://github.com/archonHL/archon), a research desk for trading strategies, and [MUTX](https://mutx.dev/), a Mac app that finds what is filling your disk and clears it.
+## Work
 
-<a href="https://archon.quest/desk/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="./assets/archon.mobile.svg"><source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="./assets/archon.svg"><img width="49%" src="./assets/archon.webp" alt="Archon moving from submitted strategies to simulated trials on live prices"></picture></a> <a href="https://mutx.dev/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/mutx.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/mutx.avif"><img width="49%" src="./assets/mutx.webp" alt="MUTX listing the coding agents and project folders it found on a Mac, with 45 GB ready to tidy"></picture></a>
+<!-- wall archon | bollard radura | tablebeam switchyard | boundary-bench render-studio | mutx fieldwork | world-watch ambient-relay -->
 
-**[Archon](https://archon.quest/desk)** has agents propose trading strategies and tests them on prices they haven’t seen, counting every attempt. What survives becomes one portfolio, traded across individual Hyperliquid accounts. [Verifier](https://github.com/archonHL/archon)
+<a href="https://archon.quest/"><picture><source media="(max-width: 640px)" srcset="./assets/archon.26dda9d3.phone.webp"><img align="top" width="100%" src="./assets/archon.81899d2b.webp" alt="Archon"></picture></a><br><a href="https://getbollard.pages.dev/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/bollard.8ccf470b.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/bollard.f6c65d1f.avif"><source media="(max-width: 640px)" srcset="./assets/bollard.e34c0655.phone.webp"><img align="top" width="66.66%" src="./assets/bollard.c7318c47.webp" alt="Bollard"></picture></a><a href="https://fortunexbt.com/#radura"><picture><source media="(max-width: 640px)" srcset="./assets/radura.1449ee12.phone.webp"><img align="top" width="33.33%" src="./assets/radura.727fee23.webp" alt="Radura"></picture></a><br><a href="https://tablebeam-eight.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tablebeam.a9b46742.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tablebeam.3cf399a9.avif"><source media="(max-width: 640px)" srcset="./assets/tablebeam.ad9f1634.phone.webp"><img align="top" width="66.66%" src="./assets/tablebeam.c7863a92.webp" alt="Tablebeam"></picture></a><a href="https://switchyard-phi.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/switchyard.1208a466.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/switchyard.4cc92333.avif"><source media="(max-width: 640px)" srcset="./assets/switchyard.8834d4b8.phone.webp"><img align="top" width="33.33%" src="./assets/switchyard.6ad5c954.webp" alt="Switchyard"></picture></a><br><a href="https://fortunexbt.github.io/boundary-bench/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/boundary-bench.f6cd490a.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/boundary-bench.4eb4c86e.avif"><source media="(max-width: 640px)" srcset="./assets/boundary-bench.977b4962.phone.webp"><img align="top" width="50%" src="./assets/boundary-bench.91203666.webp" alt="BoundaryBench"></picture></a><a href="https://render-studio-delta.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/render-studio.d723b99f.phone.webp"><img align="top" width="50%" src="./assets/render-studio.200d75db.webp" alt="Render Studio"></picture></a><br><a href="https://mutx.dev/"><picture><source media="(max-width: 640px)" srcset="./assets/mutx.02ae530b.phone.webp"><img align="top" width="50%" src="./assets/mutx.4a879598.webp" alt="MUTX"></picture></a><a href="https://fieldwork-plugins.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/fieldwork.545ad2f3.phone.webp"><img align="top" width="50%" src="./assets/fieldwork.17072f41.webp" alt="Fieldwork plugins"></picture></a><br><a href="https://github.com/fortunexbt/world-watch"><picture><source media="(max-width: 640px)" srcset="./assets/world-watch.053959fa.phone.webp"><img align="top" width="50%" src="./assets/world-watch.06322ac9.webp" alt="World Watch"></picture></a><a href="https://ambient-relay.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/ambient-relay.89232cdb.phone.webp"><img align="top" width="50%" src="./assets/ambient-relay.7db332e7.webp" alt="Ambient Relay"></picture></a>
+
+<!-- /wall -->
+
+Agents propose trading strategies and **[Archon](https://archon.quest/)** tests them on prices they haven’t seen, counting every attempt. What survives becomes one portfolio, traded across individual Hyperliquid accounts. [Verifier](https://github.com/archonHL/archon)
 
 **[MUTX](https://mutx.dev/)** shows what is filling your Mac and clears it in one press: old builds, caches and the worktrees coding agents leave behind. Fixed rules decide, with no AI model. [Code](https://github.com/mutx-dev/mutx-dev)
 
-## Research and contributions
+**Radura** is an iPhone app in Italian for looking after yourself, with question cards, guided practices and a private diary. A 3D garden grows with the time you practise. In private beta.
 
-Google merged my [change to the Agent Development Kit](https://github.com/google/adk-js/pull/952). The JavaScript SDK now requires HTTPS for automatic Google API authentication.
+Which project is using port 5173? **[Bollard](https://getbollard.pages.dev/)** answers from the Mac menu bar, opens the site an agent is building and finds the jobs it left running. [Code](https://github.com/fortunexbt/bollard)
 
-- **[Tablebeam](https://github.com/fortunexbt/tablebeam/tree/f141ee739f/eval)** · I ran 716 spreadsheet calculations through four engines. A common mistake was adding the “Total” row back into the sum.
-- **[BoundaryBench](https://github.com/fortunexbt/boundary-bench/tree/e937412/runs/2026-10-23-claude-code-haiku)** · In all five trials, calls landed after the budget ran out, but Claude Code had already sent them in the same message. Once it read the refusal, it made no further call. The traces show every request and response.
-- **[Agent reliability](https://fortunexbt.com/#findings)** · I studied 7,903 coding sessions. In 649 of them, agents made at least three failed tool calls in a row. Those sequences accounted for just 0.33% of total agent time.
-
-## On my Mac
-
-<a href="https://github.com/fortunexbt/bollard"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/bollard.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/bollard.avif"><img width="49%" src="./assets/bollard.webp" alt="Bollard 4 showing servers, local sites, sessions and projects in the Mac menu bar"></picture></a> <a href="https://tablebeam-eight.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/webp" srcset="./assets/tablebeam.mobile.loop.webp"><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="./assets/tablebeam.loop.webp"><img width="49%" src="./assets/tablebeam.webp" alt="Tablebeam calculating average penguin mass and highlighting the source rows"></picture></a>
-
-Which project is using port 5173? [Bollard](https://getbollard.pages.dev/) answers from the Mac menu bar, opens the site an agent is building and finds the jobs it left running. [Tablebeam](https://github.com/fortunexbt/tablebeam) answers questions about spreadsheets and shows the rows behind each number.
-
-## Games
-
-<a href="https://breakwater-station.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/breakwater.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/breakwater.avif"><img width="49%" src="./assets/breakwater.webp" alt="Moving a power cell on the deck of Breakwater Station during an eclipse"></picture></a> <a href="https://fortunexbt.com/#offbeat"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/offbeat.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/offbeat.avif"><img width="49%" src="./assets/offbeat.webp" alt="Playing the drums back from memory in Offbeat"></picture></a>
-
-[Breakwater Station](https://github.com/fortunexbt/breakwater-station) gives you 83 seconds on an offshore platform. You can rewind yourself by four seconds. The tide keeps coming. In [Offbeat](https://fortunexbt.com/#offbeat), you take over when the drummer drops out and your performance becomes the B-side.
-
-<a href="https://fortunexbt.github.io/fortunes-mod/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tumble-bay.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tumble-bay.avif"><img width="49%" src="./assets/tumble-bay.webp" alt="A buggy launches its driver toward a bullseye"></picture></a> <a href="https://fortunexbt.github.io/solar-drift/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/solar-drift.mobile.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/solar-drift.avif"><img width="49%" src="./assets/solar-drift.webp" alt="A ship loops around a sun in Solar Drift"></picture></a>
-
-**[Fortune’s Mod (2027)](https://fortunexbt.github.io/fortunes-mod/)** is out. The buggy gets you up the ramp. Landing on the bullseye is your problem. Play 42 field tests across five maps, build a machine, or bring up to three friends online. [Stable v1.0.0](https://github.com/fortunexbt/fortunes-mod/releases/tag/v1.0.0)
-
-In [Solar Drift](https://fortunexbt.github.io/solar-drift/), you capture stars by crossing your own wake.
+Give **[Tablebeam](https://tablebeam-eight.vercel.app/)** a table and a number an AI told you. It works out how the number came about, common mistakes included, and lights up the cells. [Code](https://github.com/fortunexbt/tablebeam)
 
 <details>
-<summary><strong>More projects</strong></summary>
+<summary>What each one does</summary>
 
-- **Agent tools** · [Switchyard](https://github.com/fortunexbt/switchyard), [Ambient Relay](https://github.com/fortunexbt/ambient-relay), [Fieldwork plugins](https://github.com/fortunexbt/fieldwork-plugins)
-- **Games** · [Loop Courier](https://fortunexbt.github.io/loop-courier/), [Terminal Starfield](https://terminal-starfield.vercel.app/), [ckitty](https://ckitty.vercel.app/)
-- **Experiments** · [Queueglass](https://queueglass.vercel.app/), [Barter](https://fortunexbt.github.io/barter/), [Render Studio](https://render-studio-delta.vercel.app/)
-- **Data** · [Fieldguide](https://bird-migration-chi.vercel.app/), [Ghostwriter](https://ghostwriter-virid-xi.vercel.app/), [Hiring Radar](https://crypto-hiring-radar.vercel.app/), [World Watch](https://github.com/fortunexbt/world-watch)
-- **Benchmarks** · [silicon-lab](https://github.com/fortunexbt/silicon-lab), [Minecraft on Apple silicon](https://fortunexbt.github.io/minecraft-apple-silicon-framework/), [Minecraft Frame Bench](https://github.com/fortunexbt/minecraft-frame-bench), [Flock](https://github.com/fortunexbt/flock-baseline-runner)
+**[Fieldwork plugins](https://fieldwork-plugins.vercel.app/)** &nbsp; Eight small plugins for ChatGPT and Codex, each a single-file Python CLI. The catalog runs the same scripts in your browser on real public data. [Code](https://github.com/fortunexbt/fieldwork-plugins)
+
+**[World Watch](https://github.com/fortunexbt/world-watch)** &nbsp; Earthquakes, storms, floods and satellite heat detections on one live map, each marker linked to its public record. Runs locally with one command. 
+
+**[Render Studio](https://render-studio-delta.vercel.app/)** &nbsp; An Italian workspace for architects. Import a drawing, mark a room or an area and develop views from it, with site photos and constraints in the same project. 
+
+**[BoundaryBench](https://fortunexbt.github.io/boundary-bench/)** &nbsp; Find out what your agent does after you tell it to stop. Open any of 38 recorded Claude Code runs in a pretend bank, change what the server said and see which calls still happen. [Code](https://github.com/fortunexbt/boundary-bench)
+
+**[Switchyard](https://switchyard-phi.vercel.app/)** &nbsp; Put a signal box between your agents and anything that matters. Say what must never happen, and Switchyard searches for the shortest way your rules still allow it. [Code](https://github.com/fortunexbt/switchyard)
+
+**[Ambient Relay](https://ambient-relay.vercel.app/)** &nbsp; Replay a Discord conversation and see which messages a bot would answer, hold for review or leave alone. The demo sends nothing to Discord. [Code](https://github.com/fortunexbt/ambient-relay)
 
 </details>
 
-[All projects and previews](https://fortunexbt.com/#index) &nbsp; [Research notes](https://fortunexbt.com/#findings) &nbsp; [Field Manual](https://fortunexbt-docs.vercel.app/)
+## Findings
+
+- [Why a row labelled “Total” can quietly double the answer](https://github.com/fortunexbt/tablebeam/tree/f141ee739f/eval). I ran 716 spreadsheet calculations through four engines. A common mistake was adding the “Total” row back into the sum.
+- [What Claude Code did when its budget ran out](https://github.com/fortunexbt/boundary-bench/tree/e937412/runs/2026-10-23-claude-code-haiku). Calls landed past the limit in all five runs, but every one had already been sent in the same message. After reading the refusal, Claude made no further call.
+- [In 7,903 coding sessions, agents got stuck repeating failed calls 8.2% of the time](https://fortunexbt.com/#findings). Those runs took only 0.33% of total agent time.
+
+Google merged my [change to the Agent Development Kit](https://github.com/google/adk-js/pull/952). Automatic authentication for Google APIs now requires HTTPS.
+
+## Games
+
+<!-- wall tumble-bay breakwater | loop-courier ckitty | solar-drift terminal-starfield offbeat -->
+
+<a href="https://fortunexbt.github.io/fortunes-mod/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tumble-bay.93a955f2.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/tumble-bay.10d85e44.avif"><source media="(max-width: 640px)" srcset="./assets/tumble-bay.fc42e394.phone.webp"><img align="top" width="50%" src="./assets/tumble-bay.5d0b3b37.webp" alt="Fortune’s Mod (2027)"></picture></a><a href="https://breakwater-station.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/breakwater.970b06ea.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/breakwater.e6acec9c.avif"><source media="(max-width: 640px)" srcset="./assets/breakwater.9de047da.phone.webp"><img align="top" width="50%" src="./assets/breakwater.003dea5d.webp" alt="Breakwater Station"></picture></a><br><a href="https://loop-courier-game.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/loop-courier.231aac99.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/loop-courier.fbc16c5c.avif"><source media="(max-width: 640px)" srcset="./assets/loop-courier.486dfaf6.phone.webp"><img align="top" width="66.66%" src="./assets/loop-courier.0533448d.webp" alt="Loop Courier"></picture></a><a href="https://ckitty.vercel.app/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/ckitty.e6272484.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/ckitty.c8f24445.avif"><source media="(max-width: 640px)" srcset="./assets/ckitty.5587199c.phone.webp"><img align="top" width="33.33%" src="./assets/ckitty.9a9997c7.webp" alt="ckitty"></picture></a><br><a href="https://solar-drift-zeta.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/solar-drift.55e465f2.phone.webp"><img align="top" width="33.33%" src="./assets/solar-drift.60071bd0.webp" alt="Solar Drift"></picture></a><a href="https://terminal-starfield.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/terminal-starfield.9299fbfe.phone.webp"><img align="top" width="33.33%" src="./assets/terminal-starfield.a72c7967.webp" alt="Terminal Starfield"></picture></a><a href="https://fortunexbt.com/#offbeat"><picture><source media="(max-width: 640px)" srcset="./assets/offbeat.930536fd.phone.webp"><img align="top" width="33.33%" src="./assets/offbeat.93d47a8b.webp" alt="Offbeat"></picture></a>
+
+<!-- /wall -->
+
+<details>
+<summary>What each one does</summary>
+
+**[Fortune’s Mod (2027)](https://fortunexbt.github.io/fortunes-mod/)** &nbsp; The buggy gets you up the ramp. You have to land on the bullseye yourself. Play 42 field tests across five maps, build a machine, or bring up to three friends online. [Code](https://github.com/fortunexbt/fortunes-mod)
+
+**[Breakwater Station](https://breakwater-station.vercel.app/)** &nbsp; An offshore station repeats the same 83 seconds. Pull, throw and smash your way through four sectors, and rewind yourself by four seconds while the tide keeps coming. [Code](https://github.com/fortunexbt/breakwater-station)
+
+**[Offbeat](https://fortunexbt.com/#offbeat)** &nbsp; Find the beat, keep time when the drums drop out and catch the changed hit. Your taps become the B-side. 
+
+**[Solar Drift](https://solar-drift-zeta.vercel.app/)** &nbsp; Loop around a sun and cross your own wake to capture it. The game synthesizes its own sound as you play. [Code](https://github.com/fortunexbt/solar-drift)
+
+**[Loop Courier](https://loop-courier-game.vercel.app/)** &nbsp; Draw a delivery loop through a night city and ride it until midnight. When the shift ends, see the one splice that would have earned you the most and take the handlebars back at that minute. [Code](https://github.com/fortunexbt/loop-courier)
+
+**[Terminal Starfield](https://terminal-starfield.vercel.app/)** &nbsp; A space-combat roguelite for the terminal in pure Python. The browser version runs the same code on Pyodide. [Code](https://github.com/fortunexbt/terminal-starfield)
+
+**[ckitty](https://ckitty.vercel.app/)** &nbsp; A cat that lives in your terminal and knows how your day is going. When a command gets stuck, fails or needs you, it moves in a way you can pick up from the corner of your eye. [Code](https://github.com/fortunexbt/ckitty)
+
+</details>
+
+## Lab
+
+<!-- wall minecraft barter hiring-radar | queueglass ghostwriter fieldguide -->
+
+<a href="https://fortunexbt.github.io/minecraft-apple-silicon-framework/"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/minecraft.947cfa8a.phone.avif"><source media="(prefers-reduced-motion: no-preference)" type="image/avif" srcset="./assets/minecraft.d4873125.avif"><source media="(max-width: 640px)" srcset="./assets/minecraft.8bdabc83.phone.webp"><img align="top" width="33.33%" src="./assets/minecraft.b3159c12.webp" alt="Minecraft on Apple silicon"></picture></a><a href="https://fortunexbt.github.io/barter/"><picture><source media="(max-width: 640px)" srcset="./assets/barter.28e5aa4b.phone.webp"><img align="top" width="33.33%" src="./assets/barter.5767520e.webp" alt="Barter"></picture></a><a href="https://crypto-hiring-radar.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/hiring-radar.b011c80d.phone.webp"><img align="top" width="33.33%" src="./assets/hiring-radar.ca8d696e.webp" alt="Hiring Radar"></picture></a><br><a href="https://queueglass.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/queueglass.9f4cd1bf.phone.webp"><img align="top" width="33.33%" src="./assets/queueglass.a2292bf4.webp" alt="Queueglass"></picture></a><a href="https://ghostwriter-virid-xi.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/ghostwriter.77996a16.phone.webp"><img align="top" width="33.33%" src="./assets/ghostwriter.51dceb82.webp" alt="Ghostwriter"></picture></a><a href="https://bird-migration-chi.vercel.app/"><picture><source media="(max-width: 640px)" srcset="./assets/fieldguide.aef7389a.phone.webp"><img align="top" width="33.33%" src="./assets/fieldguide.7f4e9d89.webp" alt="Fieldguide"></picture></a>
+
+<!-- /wall -->
+
+<details>
+<summary>What each one does</summary>
+
+**[Queueglass](https://queueglass.vercel.app/)** &nbsp; Replay a team’s real workload, find the step holding it up and see what one more unit of capacity would change. [Code](https://github.com/fortunexbt/queueglass)
+
+**[Barter](https://fortunexbt.github.io/barter/)** &nbsp; A commodity barter state machine on a balance scale, with a hash-chained journal. Three trades priced from the World Bank Pink Sheet replay step by step. [Code](https://github.com/fortunexbt/barter)
+
+**[Minecraft on Apple silicon](https://fortunexbt.github.io/minecraft-apple-silicon-framework/)** &nbsp; Choose the best-looking Minecraft your Mac can run smoothly. Drag between two shader setups, scrub the same recorded flight through both and see where each one gains. [Code](https://github.com/fortunexbt/minecraft-apple-silicon-framework)
+
+**[Ghostwriter](https://ghostwriter-virid-xi.vercel.app/)** &nbsp; Paste a writer’s posts and see how they write, measured sentence by sentence. Generation in that voice runs locally with your own key. 
+
+**[Hiring Radar](https://crypto-hiring-radar.vercel.app/)** &nbsp; 154 crypto funding rounds and the roles each company may hire next. Fixed rules make each prediction and show their reasoning. 
+
+**[Fieldguide](https://bird-migration-chi.vercel.app/)** &nbsp; Look up one of 109 birds GPS-tagged in Flanders and replay where it flew, a year at a time. 
+
+</details>
+
+Also: [silicon-lab](https://github.com/fortunexbt/silicon-lab), [Minecraft Frame Bench](https://github.com/fortunexbt/minecraft-frame-bench), [Flock baseline runner](https://github.com/fortunexbt/flock-baseline-runner) and the [Field Manual](https://fortunexbt-docs.vercel.app/), which explains how the projects work and how to reproduce the results.
