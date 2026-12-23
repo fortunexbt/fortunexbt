@@ -70,7 +70,7 @@ def tile(recordings, clip, phone, out):
                  f'[body][head]xfade=duration={blend}:offset={length - 2 * blend:.4f}[clip];'
                  f'[clip]pad=iw:ih+{bar}[tall];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[plate];'
                  f'[tall][plate]overlay=0:{size[1]}')
-        crf = project.get('crf', 36) + (project.get('phoneCrf', 17) if phone else 0)
+        crf = project.get('crf', 36) + (project.get('phoneCrf', 20) if phone else 0)
         ffmpeg('-ss', cut['at'], '-t', length, '-i', recording(recordings, clip), '-i', plate.name,
                '-filter_complex', graph, *av1(crf), out, stderr=subprocess.PIPE)
 
