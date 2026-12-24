@@ -7,6 +7,7 @@
 
 README.md marks each wall with <!-- wall a b | c --> ... <!-- /wall -->: clips in order, rows split by |.
 A project with no "cut" in projects.json shows as a closed spine: its colour and name, no clip.
+One marked "drawing" is a finding, drawn by findings.py instead of cut from a recording.
 
 Recordings live at <recordings-dir>/<clip>/, as master.mp4 or wide.mp4. projects.json says which part of each to use.
 Output names carry a content hash because GitHub's image proxy caches by URL.
@@ -18,8 +19,10 @@ import hashlib, json, pathlib, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from findings import drawing
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASSETS, README = ROOT / 'assets', ROOT / 'README.md'
+ASSETS, README, FONT = ROOT / 'assets', ROOT / 'README.md', ROOT / 'media/familjen.woff2'
 CONFIG = json.loads((ROOT / 'media/projects.json').read_text())
 PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
 PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 14_000_000
@@ -92,7 +95,7 @@ def framed(crop, size):
 def name_plate(project, size, type_size, inset, phone):
     name = project.get('short', project['name']) if phone else project['name']
     plate = Image.new('RGB', size, project['ground'])
-    font = ImageFont.truetype(ROOT / 'media/familjen.woff2', type_size)
+    font = ImageFont.truetype(FONT, type_size)
     font.set_variation_by_axes([600])
     draw, x = ImageDraw.Draw(plate), inset
     for i, letter in enumerate(name):  # Pillow has no letter-spacing
@@ -212,7 +215,7 @@ def picture(name, alt, width):
 def wall(match):
     def tile_link(clip):
         project = PROJECTS[clip]
-        return f'<a href="{project["link"]}">{picture(clip, project["name"], WIDTHS[TILES[project["tile"]][0][0]])}</a>'
+        return f'<a href="{project["link"]}">{picture(clip, project.get("alt", project["name"]), WIDTHS[TILES[project["tile"]][0][0]])}</a>'
     rows = [''.join(map(tile_link, row.split())) for row in match[1].split('|')]
     return f'<!-- wall {match[1].strip()} -->\n\n{"<br>".join(rows)}\n\n<!-- /wall -->'
 
@@ -223,10 +226,27 @@ def write_readme():
     README.write_text(re.sub(r'<!-- film -->.*?<!-- /film -->', f'<!-- film -->\n\n{opening}\n\n<!-- /film -->', text, flags=re.S))
 
 
-def closed_spine(clip):
-    for size, bar, phone, suffix in zip(TILES[PROJECTS[clip]['tile']], BAR, (0, 1), ('.webp', '.phone.webp')):
+def commonest_colours(image, count):
+    """Snap the many shades along smoothed edges to the commonest ones. Flat colours stay exact and the file shrinks by half."""
+    pixels = np.asarray(image).reshape(-1, 3).astype(int)
+    shades, which, uses = np.unique(pixels, axis=0, return_inverse=True, return_counts=True)
+    kept = shades[np.argsort(-uses)[:count]]
+    snapped = kept[((shades[:, None] - kept) ** 2).sum(2).argmin(1)]
+    return Image.fromarray(snapped[which.reshape(-1)].reshape(image.height, image.width, 3).astype(np.uint8))
+
+
+def still_tile(clip):
+    """A closed spine, or a finding's drawing above its name."""
+    project = PROJECTS[clip]
+    for size, bar, phone, suffix in zip(TILES[project['tile']], BAR, (0, 1), ('.webp', '.phone.webp')):
         with tempfile.NamedTemporaryFile(suffix='.webp') as out:
-            name_plate(PROJECTS[clip], (size[0], bar[0]), *bar[1:], phone).save(out.name, lossless=True)
+            image = name_plate(project, (size[0], bar[0]), *bar[1:], phone)
+            if project.get('drawing'):
+                plate, image = image, Image.new('RGB', (size[0], size[1] + bar[0]))
+                image.paste(drawing(clip, project, size, FONT, phone))
+                image.paste(plate, (0, size[1]))
+                image = commonest_colours(image, 28)
+            image.save(out.name, lossless=True, quality=100, method=6)
             publish(clip, suffix, pathlib.Path(out.name).read_bytes())
 
 
@@ -236,7 +256,7 @@ def build(recordings, names):
         if name != 'film' and 'cut' not in PROJECTS[name]:
             for old in published(name):
                 (ASSETS / old).unlink()
-            closed_spine(name)
+            still_tile(name)
             continue
         with tempfile.TemporaryDirectory() as tmp:
             for phone, suffix in ((0, '.avif'), (1, '.phone.avif')):
@@ -254,7 +274,10 @@ def build(recordings, names):
 def check():
     linked = set(re.findall(r'\./assets/([^"\s]+)', README.read_text()))
     present = {p.name for p in ASSETS.iterdir()}
-    phone, desktop = (sum((ASSETS / f).stat().st_size for f in linked & present if f.endswith('.avif') and ('.phone.' in f) == want) for want in (True, False))
+    # What a visitor downloads: the clips, and the stills of tiles that have no clip.
+    moving = {f.split('.')[0] for f in present if f.endswith('.avif')}
+    loaded = [f for f in linked & present if f.endswith('.avif') or f.split('.')[0] not in moving]
+    phone, desktop = (sum((ASSETS / f).stat().st_size for f in loaded if ('.phone.' in f) == want) for want in (True, False))
     print(f'phone {phone / 1000:.0f} kB, desktop {desktop / 1000:.0f} kB')
     problems = [f'missing: {f}' for f in linked - present] + [f'unused: {f}' for f in present - linked]
     problems += [f'carries an AI credit: {f}' for f in present if re.search(rb'c2pa|anthropic|claude', (ASSETS / f).read_bytes(), re.I)]
