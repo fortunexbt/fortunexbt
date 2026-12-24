@@ -6,7 +6,7 @@
 
 I build trading research, Mac apps, developer tools and games. The tiles are recorded from the running projects, and every name is a link.
 
-**[fortunexbt.com](https://fortunexbt.com)** &nbsp; [Writing](https://fortunexbt.substack.com/) &nbsp; [X](https://x.com/fortunexbt) &nbsp; [Telegram](https://t.me/fortunexbt)
+**[fortunexbt.com](https://fortunexbt.com)** &nbsp; [Writing](https://fortunexbt.substack.com/) &nbsp; [X](https://x.com/fortunexbt) &nbsp; [Telegram](https://t.me/fortunexbt) &nbsp; [Support my work](https://fortunexbt.com/support)
 
 ## Work
 
@@ -44,6 +44,18 @@ Give **[Tablebeam](https://tablebeam-eight.vercel.app/)** a table and a number a
 **[Ambient Relay](https://ambient-relay.vercel.app/)** &nbsp; Teach a bot when to keep quiet. When somebody asks a busy chat room for help, Relay forecasts whether a person is about to answer, waits as long as that chance is worth, and only then speaks. [Code](https://github.com/fortunexbt/ambient-relay)
 
 </details>
+
+## Zero dependencies
+
+Every package you install is code from somebody you have to trust, so I ship as few as I can. These use none:
+
+- **Bollard, MUTX and Radura** &nbsp; Swift, C and Apple’s own frameworks.
+- **ckitty** &nbsp; Plain C.
+- **Tablebeam** &nbsp; No packages in the engine or the page.
+- **Offbeat, Solar Drift and Loop Courier** &nbsp; No game engine, audio, physics or map library.
+- **Terminal Starfield, Archon’s verifier, Switchyard’s guard and silicon-lab** &nbsp; Only Python’s standard library.
+
+Some of them still use a few tools to build and test. I’m working through the rest.
 
 ## Findings
 
