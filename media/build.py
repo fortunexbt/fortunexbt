@@ -25,6 +25,11 @@ PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
 PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 14_000_000
 FPS = 60
 PRESET = 5
+# Safari decodes every frame since the last keyframe again for each new one. At 60 fps with one keyframe, phone clips
+# played at a quarter of their real speed in iPhone Safari. At 30 fps only the largest ones lagged, so those and the film
+# also get more keyframes. The smaller tiles don't, because a keyframe can show as a small jump in sharpness.
+PHONE_FPS = 30
+KEYFRAME_EVERY = {'full': 1.25, 'film': .85}  # seconds, on phones
 PHONE_SECONDS = 2.5  # keeps the phone media within its budget
 # Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
 TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
@@ -56,12 +61,17 @@ def calmest(loop):
     return int(np.flatnonzero(nearby <= nearby.min() + .1)[-1])
 
 
-def encode(loop, start, crf, out):
+def encode(loop, start, crf, out, phone, keyframe_every=None):
     """Encode a loop from the given frame on. The last frames are the most compressed and the first is the sharpest,
     so a loop that restarts right after a dissolve or a slide visibly snaps into focus."""
+    count, rate = frame_count(loop), PHONE_FPS if phone else FPS
+    keyframes = ()
+    if phone:
+        frames = -(-count * rate // FPS)
+        keyframes = '-g', -(-frames // max(1, round(frames / rate / keyframe_every))) if keyframe_every else frames
     ffmpeg('-i', loop, '-filter_complex', f'[0:v]split[a][b];[a]trim=start_frame={start},setpts=PTS-STARTPTS[tail];'
-           f'[b]trim=end_frame={max(start, 1)},setpts=PTS-STARTPTS[head];[tail][head]concat,trim=end_frame={frame_count(loop)}',
-           *av1(crf), out, stderr=subprocess.PIPE)
+           f'[b]trim=end_frame={max(start, 1)},setpts=PTS-STARTPTS[head];[tail][head]concat,trim=end_frame={count},fps={rate}',
+           *av1(crf), *keyframes, out, stderr=subprocess.PIPE)
 
 
 def frame_count(video):
@@ -107,10 +117,10 @@ def tile(recordings, clip, phone, out):
                  f'[tall][plate]overlay=0:{size[1]}')
         crf = project.get('crf', 36)
         if phone:
-            crf = project.get('phone_crf', min(63, crf + 20))
+            crf = project.get('phone_crf', min(61, crf + 18))
         ffmpeg('-ss', cut['at'], '-t', length, '-i', recording(recordings, clip), '-i', plate.name,
                '-filter_complex', graph, *LOSSLESS, loop.name, stderr=subprocess.PIPE)
-        encode(loop.name, round(cut['start'] * FPS) if 'start' in cut else calmest(loop.name), crf, out)
+        encode(loop.name, round(cut['start'] * FPS) if 'start' in cut else calmest(loop.name), crf, out, phone, KEYFRAME_EVERY.get(project['tile']))
 
 
 def film(recordings, phone, out):
@@ -174,7 +184,7 @@ def film(recordings, phone, out):
     encoder.stdin.close()
     if encoder.wait():
         raise RuntimeError('film encode failed')
-    encode(loop.name, hold // 2, FILM['crf'][phone], out)
+    encode(loop.name, hold // 2, FILM['crf'][phone], out, phone, KEYFRAME_EVERY['film'])
 
 
 def publish(name, suffix, data):
