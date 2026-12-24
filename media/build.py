@@ -24,7 +24,7 @@ PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
 PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 14_000_000
 FPS = 60
 PRESET = 5
-PHONE_SECONDS = 2.6  # keeps the phone media within its budget
+PHONE_SECONDS = 2.5  # keeps the phone media within its budget
 # Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
 TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
          'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240)), 'half': ((846, 530), (360, 226))}
@@ -104,7 +104,9 @@ def tile(recordings, clip, phone, out):
                  f'[body][head]xfade=duration={blend}:offset={length - 2 * blend:.4f}[clip];'
                  f'[clip]pad=iw:ih+{bar}[tall];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[plate];'
                  f'[tall][plate]overlay=0:{size[1]}')
-        crf = min(63, project.get('crf', 36) + 20 * phone)
+        crf = project.get('crf', 36)
+        if phone:
+            crf = project.get('phone_crf', min(63, crf + 20))
         ffmpeg('-ss', cut['at'], '-t', length, '-i', recording(recordings, clip), '-i', plate.name,
                '-filter_complex', graph, *LOSSLESS, loop.name, stderr=subprocess.PIPE)
         encode(loop.name, round(cut['start'] * FPS) if 'start' in cut else calmest(loop.name), crf, out)
