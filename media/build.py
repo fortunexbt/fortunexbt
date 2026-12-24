@@ -10,7 +10,8 @@ A project with no "cut" in projects.json shows as a closed spine: its colour and
 
 Recordings live at <recordings-dir>/<clip>/, as master.mp4 or wide.mp4. projects.json says which part of each to use.
 Output names carry a content hash because GitHub's image proxy caches by URL.
-Needs ffmpeg with SVT-AV1, numpy and Pillow.
+Needs ffmpeg with SVT-AV1, cwebp, numpy and Pillow:
+uv run --no-project --with numpy --with pillow python media/build.py ...
 """
 import hashlib, json, pathlib, re, subprocess, sys, tempfile
 
@@ -233,7 +234,9 @@ def build(recordings, names):
                 film(recordings, phone, out) if name == 'film' else tile(recordings, name, phone, out)
                 publish(name, suffix, out.read_bytes())
                 still = pathlib.Path(tmp) / 'still.webp'
-                ffmpeg('-i', out, '-map', '0:v:0', '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, still)
+                frame = pathlib.Path(tmp) / 'still.png'
+                ffmpeg('-i', out, '-map', '0:v:0', '-frames:v', 1, frame)
+                subprocess.run(['cwebp', '-quiet', '-q', '84', str(frame), '-o', str(still)], check=True)
                 publish(name, suffix.replace('avif', 'webp'), still.read_bytes())
     write_readme()
 
