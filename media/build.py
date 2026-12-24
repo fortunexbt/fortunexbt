@@ -21,10 +21,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS, README = ROOT / 'assets', ROOT / 'README.md'
 CONFIG = json.loads((ROOT / 'media/projects.json').read_text())
 PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
-PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 12_000_000
+PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 14_000_000
 FPS = 60
 PRESET = 5
-PHONE_SECONDS = 3  # keeps the phone media within its budget
+PHONE_SECONDS = 2.6  # keeps the phone media within its budget
 # Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
 TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
          'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240)), 'half': ((846, 530), (360, 226))}
