@@ -1,6 +1,6 @@
 {
   "film": {"link": "https://fortunexbt.com", "alt": "A shelf of projects by fortunexbt. One after another slides open to show it running", "hold": 1.1, "move": 0.6, "crf": [53, 63], "shots": [
-    {"clip": "archon", "at": 1.7, "crop": [0.0234, 0.1, 0.6406], "phone": [0.1172, 0.1187, 0.7812]},
+    {"clip": "archon", "at": 1.7, "phone_at": 3.4, "crop": [0.0234, 0.1, 0.6406], "phone": [0.1172, 0.1187, 0.7812]},
     {"clip": "mutx", "at": 0.95, "crop": [0.132, 0.0525, 0.3359], "phone": [0.1562, 0.04, 0.5469]},
     {"clip": "radura", "at": 1.2, "crop": [0.0, 0.26, 1.0], "phone": [0.0, 0.25, 1.0]},
     {"clip": "bollard", "at": 2.2, "crop": [0.3008, 0.035, 0.5391], "phone": [0.3008, 0.0375, 0.5391]},
@@ -11,15 +11,15 @@
     {"clip": "ckitty", "at": 0, "crop": [0.6094, 0.1375, 0.3594], "phone": [0.6016, 0.1875, 0.375]}
   ]},
   "projects": {
-    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "link": "https://archon.quest/", "tile": "full", "cut": {"at": 0, "for": 3.06, "crop": [0.0156, 0.135, 0.9688]}, "crf": 56},
-    "mutx": {"name": "MUTX", "ground": "#ff5c26", "ink": "#1a0a03", "link": "https://mutx.dev/", "tile": "full", "cut": {"start": 2.2, "blend": 0.02, "at": 0.7, "for": 6.5, "crop": [0.1562, 0.0, 0.6641]}, "crf": 46, "phone_crf": 58},
+    "archon": {"name": "Archon", "ground": "#a9dfd2", "ink": "#08231f", "link": "https://archon.quest/", "tile": "full", "cut": {"at": 0, "for": 3.06, "crop": [0.0156, 0.135, 0.9688], "phone": {"at": 3.4, "for": 1.48}}, "crf": 56, "phone_crf": 58},
+    "mutx": {"name": "MUTX", "ground": "#ff5c26", "ink": "#1a0a03", "link": "https://mutx.dev/", "tile": "full", "cut": {"start": 2.2, "blend": 0.02, "at": 0.7, "for": 6.5, "crop": [0.1562, 0.0, 0.6641]}, "crf": 46, "phone_crf": 60},
     "radura": {"name": "Radura", "ground": "#b9d58c", "ink": "#14240c", "link": "https://fortunexbt.com/#radura", "tile": "tall", "cut": {"at": 0, "for": 5.55, "crop": [0.0, 0.1675, 1.0]}},
     "openrna-foundry": {"name": "OpenRNA Foundry", "ground": "#ffdf47", "ink": "#14182b", "link": "https://openrna-foundry.vercel.app/", "tile": "full", "crf": 44, "cut": {"at": 0, "for": 8, "crop": [0.4453, 0.1762, 0.5391]}},
     "bollard": {"name": "Bollard", "ground": "#17618f", "ink": "#ffffff", "link": "https://getbollard.pages.dev/", "tile": "wide", "cut": {"at": 0, "for": 6.95, "crop": [0.2891, 0.035, 0.6875]}},
     "tablebeam": {"name": "Tablebeam", "ground": "#ff946b", "ink": "#16244a", "link": "https://tablebeam-eight.vercel.app/", "tile": "wide", "cut": {"at": 0, "for": 7.9, "crop": [0.0156, 0.1975, 0.6875]}},
     "fieldwork": {"name": "Fieldwork plugins", "ground": "#14263a", "ink": "#b9d6ea", "link": "https://fieldwork-plugins.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7.75, "crop": [0.4828, 0.095, 0.4922]}},
     "world-watch": {"name": "World Watch", "ground": "#fbeb9a", "ink": "#03050d", "link": "https://fortunexbt-world-watch.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 8.2, "crop": [0.2828, 0.14, 0.6469]}, "crf": 46},
-    "render-studio": {"name": "Render Studio", "ground": "#96abba", "ink": "#0f2230", "link": "https://render-studio-delta.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 9.9, "crop": [0.3406, 0.1125, 0.6406]}, "crf": 55, "phone_crf": 51},
+    "render-studio": {"name": "Render Studio", "ground": "#96abba", "ink": "#0f2230", "link": "https://render-studio-delta.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 9.9, "crop": [0.3406, 0.1125, 0.6406]}, "crf": 55, "phone_crf": 55},
     "boundary-bench": {"name": "BoundaryBench", "ground": "#ff4f00", "ink": "#140500", "link": "https://fortunexbt.github.io/boundary-bench/", "tile": "half", "cut": {"at": 0, "for": 7.9, "crop": [0.2602, 0.26, 0.5523]}},
     "switchyard": {"name": "Switchyard", "ground": "#29728f", "ink": "#ffffff", "link": "https://switchyard-phi.vercel.app/", "tile": "tall", "cut": {"at": 0, "for": 9.2, "crop": [0.6078, 0.5375, 0.2344]}},
     "ambient-relay": {"name": "Ambient Relay", "ground": "#a9d6f5", "ink": "#2b171b", "link": "https://ambient-relay.vercel.app/", "tile": "full", "cut": {"at": 0, "for": 8.9, "crop": [0.3438, 0.25, 0.5828]}},
