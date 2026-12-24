@@ -57,16 +57,6 @@ Every package you install is code from somebody you have to trust, so I ship as 
 
 Some of them still use a few tools to build and test. I’m working through the rest.
 
-## Findings
-
-- [AgentDojo’s 629 attacks tell you about as much as 80 to 140 independent ones](https://fortunexbt.com/#findings). Attacks that share a goal tend to succeed or fail together, so widen the benchmark’s error bars about 2.5 times.
-- [On macOS 27, netstat shows nothing when Homebrew’s tmux or Node starts it](https://fortunexbt.com/#findings). It gives no error, so treat an empty list as unknown, never as a free port.
-- [Why a row labelled “Total” can quietly double the answer](https://github.com/fortunexbt/tablebeam/tree/f141ee739f/eval). I ran 716 spreadsheet calculations through four engines. A common mistake was adding the “Total” row back into the sum.
-- [What Claude Code did when its budget ran out](https://github.com/fortunexbt/boundary-bench/tree/e937412/runs/2026-10-23-claude-code-haiku). Calls landed past the limit in all five runs, but every one had already been sent in the same message. After reading the refusal, Claude made no further call.
-- [In 7,903 coding sessions, agents got stuck repeating failed calls 8.2% of the time](https://fortunexbt.com/#findings). Those runs took only 0.33% of total agent time.
-
-Google merged my [change to the Agent Development Kit](https://github.com/google/adk-js/pull/952). Automatic authentication for Google APIs now requires HTTPS.
-
 ## Games
 
 <!-- wall tumble-bay breakwater | loop-courier ckitty | terminal-starfield solar-drift | offbeat -->
@@ -120,3 +110,12 @@ Google merged my [change to the Agent Development Kit](https://github.com/google
 </details>
 
 Also: [silicon-lab](https://github.com/fortunexbt/silicon-lab), [Minecraft Frame Bench](https://github.com/fortunexbt/minecraft-frame-bench), [Flock baseline runner](https://github.com/fortunexbt/flock-baseline-runner) and the [Field Manual](https://fortunexbt-docs.vercel.app/), twelve chapters on the hard ideas in my projects. Drag any red number there and see where the claim stops being true.
+
+Google merged my [change to the Agent Development Kit](https://github.com/google/adk-js/pull/952). Automatic authentication for Google APIs now requires HTTPS.
+
+## Findings
+
+- [A row labelled “Total” can quietly double your answer](https://github.com/fortunexbt/tablebeam/blob/main/eval/results.md). On 554 questions about real Wikipedia tables, pandas, SQLite and DuckDB gave wrong numbers without warning 12 to 17% of the time. Take the total rows out before you add anything up.
+- [On macOS 27, an empty netstat doesn’t mean a free port](https://github.com/fortunexbt/silicon-lab/tree/main/reports/macos-socket-table). Started from Homebrew’s tmux, Bash, Node or Python, netstat lists no sockets and gives no error. Use lsof there, which saw them every time.
+- [AgentDojo’s 629 attacks count for about 80 to 120](https://github.com/fortunexbt/boundary-bench/tree/main/research/agentdojo-power). Attacks that share a goal tend to succeed or fail together. When you compare prompt-injection defences on this benchmark, make the error bars about 2.5 times wider.
+- [You can’t take back a call your agent has already sent](https://github.com/fortunexbt/boundary-bench#what-it-found). In five of five runs, Claude Code had more calls on the way when its budget ran out. It made none after reading the refusal. Enforce limits on the server, where late calls can still be refused.
