@@ -24,7 +24,7 @@ PROJECTS, FILM = CONFIG['projects'], CONFIG['film']
 PHONE_BUDGET, DESKTOP_BUDGET = 1_000_000, 12_000_000
 FPS = 60
 PRESET = 5
-PHONE_SECONDS = 3.5  # keeps the phone media within its budget
+PHONE_SECONDS = 3  # keeps the phone media within its budget
 # Tiles are thirds of GitHub's 846 px column, or of a 360 px column on phones, at twice the pixels.
 TILES = {'full': ((1692, 846), (720, 360)), 'wide': ((1128, 686), (480, 292)),
          'tall': ((564, 686), (240, 292)), 'square': ((564, 564), (240, 240)), 'half': ((846, 530), (360, 226))}
