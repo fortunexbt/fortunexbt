@@ -1,5 +1,5 @@
 {
-  "film": {"link": "https://fortunexbt.com", "alt": "A shelf of projects by fortunexbt. One after another slides open to show it running", "hold": 1.6, "move": 0.6, "crf": [52, 63], "shots": [
+  "film": {"link": "https://fortunexbt.com", "alt": "A shelf of projects by fortunexbt. One after another slides open to show it running", "hold": 1.4, "move": 0.6, "crf": [52, 63], "shots": [
     {"clip": "archon", "at": 1.7, "crop": [0.0234, 0.1, 0.6406], "phone": [0.1172, 0.1187, 0.7812]},
     {"clip": "mutx"},
     {"clip": "radura", "at": 1.2, "crop": [0.0, 0.26, 1.0], "phone": [0.0, 0.25, 1.0]},
@@ -17,23 +17,23 @@
     "bollard": {"name": "Bollard", "ground": "#17618f", "ink": "#ffffff", "link": "https://getbollard.pages.dev/", "tile": "wide", "cut": {"at": 0, "for": 6.95, "crop": [0.2891, 0.035, 0.6875]}},
     "tablebeam": {"name": "Tablebeam", "ground": "#ff946b", "ink": "#16244a", "link": "https://tablebeam-eight.vercel.app/", "tile": "wide", "cut": {"at": 0, "for": 7.9, "crop": [0.0156, 0.1975, 0.6875]}},
     "fieldwork": {"name": "Fieldwork plugins", "ground": "#14263a", "ink": "#b9d6ea", "link": "https://fieldwork-plugins.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7.75, "crop": [0.4828, 0.095, 0.4922]}},
-    "world-watch": {"name": "World Watch", "ground": "#fbeb9a", "ink": "#03050d", "link": "https://github.com/fortunexbt/world-watch", "tile": "half", "cut": {"at": 0, "for": 8.2, "crop": [0.2828, 0.14, 0.6641]}, "crf": 46},
-    "render-studio": {"name": "Render Studio", "ground": "#96abba", "ink": "#0f2230", "link": "https://render-studio-delta.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 9.9, "crop": [0.3406, 0.1125, 0.6406]}, "crf": 46},
-    "boundary-bench": {"name": "BoundaryBench", "ground": "#ff4f00", "ink": "#140500", "link": "https://fortunexbt.github.io/boundary-bench/", "tile": "half", "cut": {"at": 0, "for": 7.9, "crop": [0.3359, 0.295, 0.4781]}},
+    "world-watch": {"name": "World Watch", "ground": "#fbeb9a", "ink": "#03050d", "link": "https://fortunexbt-world-watch.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 8.2, "crop": [0.2828, 0.14, 0.6469]}, "crf": 46},
+    "render-studio": {"name": "Render Studio", "ground": "#96abba", "ink": "#0f2230", "link": "https://render-studio-delta.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 9.9, "crop": [0.3406, 0.1125, 0.6406]}, "crf": 55},
+    "boundary-bench": {"name": "BoundaryBench", "ground": "#ff4f00", "ink": "#140500", "link": "https://fortunexbt.github.io/boundary-bench/", "tile": "half", "cut": {"at": 0, "for": 7.9, "crop": [0.2602, 0.26, 0.5523]}},
     "switchyard": {"name": "Switchyard", "ground": "#29728f", "ink": "#ffffff", "link": "https://switchyard-phi.vercel.app/", "tile": "tall", "cut": {"at": 0, "for": 9.2, "crop": [0.6078, 0.5375, 0.2344]}},
     "ambient-relay": {"name": "Ambient Relay", "ground": "#a9d6f5", "ink": "#2b171b", "link": "https://ambient-relay.vercel.app/", "tile": "full", "cut": {"at": 0, "for": 8.9, "crop": [0.3438, 0.25, 0.5828]}},
     "tumble-bay": {"name": "Fortune’s Mod (2027)", "ground": "#8fc3d4", "ink": "#0b2028", "link": "https://fortunexbt.github.io/fortunes-mod/", "tile": "half", "crf": 46, "cut": {"at": 0, "for": 4.6, "crop": [0.1484, 0.075, 0.7422]}},
     "breakwater": {"name": "Breakwater Station", "ground": "#a8431f", "ink": "#ffffff", "link": "https://breakwater-station.vercel.app/", "tile": "half", "crf": 46, "cut": {"at": 0, "for": 5, "crop": [0.2578, 0.05, 0.6719]}},
-    "offbeat": {"name": "Offbeat", "ground": "#d8c7ec", "ink": "#221733", "link": "https://fortunexbt.com/#offbeat", "tile": "full"},
-    "solar-drift": {"name": "Solar Drift", "ground": "#ff8700", "ink": "#1a0d00", "link": "https://solar-drift-zeta.vercel.app/", "tile": "half"},
+    "offbeat": {"name": "Offbeat", "ground": "#d8c7ec", "ink": "#221733", "link": "https://offbeat-game.vercel.app/", "tile": "full"},
+    "solar-drift": {"name": "Solar Drift", "ground": "#ff8700", "ink": "#1a0d00", "link": "https://solar-drift-zeta.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 8, "crop": [0.3906, 0.0725, 0.582]}, "crf": 38},
     "loop-courier": {"name": "Loop Courier", "ground": "#bdeaff", "ink": "#1b1512", "link": "https://loop-courier-game.vercel.app/", "tile": "wide", "cut": {"at": 0.9, "for": 4, "crop": [0.2188, 0.075, 0.5977]}, "crf": 56},
     "terminal-starfield": {"name": "Terminal Starfield", "ground": "#7a1f35", "ink": "#ffd9b0", "link": "https://terminal-starfield.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7.9, "crop": [0.3438, 0.1875, 0.625]}, "crf": 36},
     "ckitty": {"name": "ckitty", "ground": "#1b2149", "ink": "#ffcf70", "link": "https://ckitty.vercel.app/", "tile": "tall", "cut": {"at": 0, "for": 7, "crop": [0.6523, 0.1562, 0.3086]}, "crf": 46},
     "queueglass": {"name": "Queueglass", "ground": "#1746c4", "ink": "#ffffff", "link": "https://queueglass.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7, "crop": [0.4375, 0.3275, 0.5391]}},
-    "barter": {"name": "Barter", "ground": "#a22b1b", "ink": "#ffc61a", "link": "https://fortunexbt.github.io/barter/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.5859, 0.175, 0.3281]}},
+    "barter": {"name": "Barter", "ground": "#a22b1b", "ink": "#ffc61a", "link": "https://fortunexbt.github.io/barter/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.5133, 0.2062, 0.375]}},
     "minecraft": {"name": "Silicon Shader", "ground": "#ffd23f", "ink": "#061a33", "link": "https://fortunexbt.github.io/minecraft-apple-silicon-framework/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.3906, 0.0437, 0.2695]}},
     "ghostwriter": {"name": "Ghostwriter", "ground": "#58c0f8", "ink": "#0b0b0b", "link": "https://ghostwriter-virid-xi.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 6, "crop": [0.0414, 0.4738, 0.4688]}, "crf": 52},
     "hiring-radar": {"name": "Hiring Radar", "ground": "#1a2350", "ink": "#e8d36a", "link": "https://crypto-hiring-radar.vercel.app/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.25, 0.1825, 0.3906]}},
-    "fieldguide": {"name": "Fieldguide", "ground": "#ff7a1f", "ink": "#040609", "link": "https://bird-migration-chi.vercel.app/", "tile": "full"}
+    "fieldguide": {"name": "Fieldguide", "ground": "#ff7a1f", "ink": "#040609", "link": "https://bird-migration-chi.vercel.app/", "tile": "full", "cut": {"at": 0, "for": 6.5, "crop": [0.0102, 0.0725, 0.9258]}, "crf": 54}
   }
 }
