@@ -32,7 +32,7 @@
     "queueglass": {"name": "Queueglass", "ground": "#1746c4", "ink": "#ffffff", "link": "https://queueglass.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 7, "crop": [0.4375, 0.3275, 0.5391]}},
     "barter": {"name": "Barter", "ground": "#a22b1b", "ink": "#ffc61a", "link": "https://fortunexbt.github.io/barter/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.5859, 0.175, 0.3281]}},
     "minecraft": {"name": "Silicon Shader", "ground": "#ffd23f", "ink": "#061a33", "link": "https://fortunexbt.github.io/minecraft-apple-silicon-framework/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.3906, 0.0437, 0.2695]}},
-    "ghostwriter": {"name": "Ghostwriter", "ground": "#58c0f8", "ink": "#0b0b0b", "link": "https://ghostwriter-virid-xi.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 9.9, "crop": [0.0414, 0.4738, 0.4688]}},
+    "ghostwriter": {"name": "Ghostwriter", "ground": "#58c0f8", "ink": "#0b0b0b", "link": "https://ghostwriter-virid-xi.vercel.app/", "tile": "half", "cut": {"at": 0, "for": 6, "crop": [0.0414, 0.4738, 0.4688]}, "crf": 52},
     "hiring-radar": {"name": "Hiring Radar", "ground": "#1a2350", "ink": "#e8d36a", "link": "https://crypto-hiring-radar.vercel.app/", "tile": "square", "cut": {"at": 0, "for": 7.9, "crop": [0.25, 0.1825, 0.3906]}},
     "fieldguide": {"name": "Fieldguide", "ground": "#ff7a1f", "ink": "#040609", "link": "https://bird-migration-chi.vercel.app/", "tile": "full"}
   }
