@@ -92,7 +92,7 @@ def name_plate(project, size, type_size, inset, phone):
 
 def tile(recordings, clip, phone, out):
     project = PROJECTS[clip]
-    cut = project['cut']
+    cut = project['cut'] | (project['cut'].get('phone', {}) if phone else {})
     size = TILES[project['tile']][phone]
     bar, type_size, inset = BAR[phone]
     length = min(cut['for'], PHONE_SECONDS) if phone else cut['for']
@@ -131,7 +131,7 @@ def film(recordings, phone, out):
 
     def frames(shot):
         seconds = (step + move) / FPS
-        command = ['ffmpeg', '-v', 'error', '-nostdin', '-ss', str(shot['at']), '-t', str(seconds), '-i', str(recording(recordings, shot['clip'])),
+        command = ['ffmpeg', '-v', 'error', '-nostdin', '-ss', str(shot.get('phone_at', shot['at']) if phone else shot['at']), '-t', str(seconds), '-i', str(recording(recordings, shot['clip'])),
                    '-vf', framed(shot['phone'] if phone else shot['crop'], clip_size) + f',tpad=stop_mode=clone:stop_duration={seconds}',
                    '-frames:v', str(step + move), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
         w, h = clip_size
