@@ -51,7 +51,7 @@ Every package you install is code from somebody you have to trust, so I ship as 
 
 - **Bollard, MUTX and Radura** &nbsp; Swift, C and Apple’s own frameworks.
 - **ckitty** &nbsp; Plain C.
-- **Tablebeam** &nbsp; No packages in the engine or the page.
+- **Tablebeam, BoundaryBench, Ambient Relay, Queueglass and Barter** &nbsp; No packages in the engine or the page.
 - **Offbeat, Solar Drift and Loop Courier** &nbsp; No game engine, audio, physics or map library.
 - **Terminal Starfield, Archon’s verifier, Switchyard’s guard and silicon-lab** &nbsp; Only Python’s standard library.
 
