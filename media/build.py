@@ -41,6 +41,33 @@ def av1(crf):
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-map_metadata', -1)
 
 
+LOSSLESS = ('-c:v', 'libx264', '-preset', 'ultrafast', '-qp', 0, '-pix_fmt', 'yuv420p',
+            '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709')
+
+
+def calmest(loop):
+    """The frame of a loop with the least motion in the half second before it and the quarter second after it."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(loop), '-vf', 'scale=320:180,format=gray', '-f', 'rawvideo', '-'],
+                         check=True, stdout=subprocess.PIPE).stdout
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, 180 * 320).astype(np.int16)
+    motion = np.abs(frames - np.roll(frames, 1, 0)).mean(1)  # motion[i] is the step into frame i
+    nearby = sum(np.roll(motion, i) for i in range(-FPS // 4, FPS // 2))
+    return int(np.flatnonzero(nearby <= nearby.min() + .1)[-1])
+
+
+def encode(loop, start, crf, out):
+    """Encode a loop from the given frame on. The last frames are the most compressed and the first is the sharpest,
+    so a loop that restarts right after a dissolve or a slide visibly snaps into focus."""
+    ffmpeg('-i', loop, '-filter_complex', f'[0:v]split[a][b];[a]trim=start_frame={start},setpts=PTS-STARTPTS[tail];'
+           f'[b]trim=end_frame={max(start, 1)},setpts=PTS-STARTPTS[head];[tail][head]concat,trim=end_frame={frame_count(loop)}',
+           *av1(crf), out, stderr=subprocess.PIPE)
+
+
+def frame_count(video):
+    return int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets',
+                               '-of', 'csv=p=0', str(video)], check=True, capture_output=True, text=True).stdout)
+
+
 def recording(recordings, clip):
     return next(path for name in ('master.mp4', 'wide.mp4') if (path := recordings / clip / name).exists())
 
@@ -68,9 +95,9 @@ def tile(recordings, clip, phone, out):
     cut = project['cut']
     size = TILES[project['tile']][phone]
     bar, type_size, inset = BAR[phone]
-    blend = .25  # the end dissolves into the start, so a take loops without a jump
     length = min(cut['for'], PHONE_SECONDS) if phone else cut['for']
-    with tempfile.NamedTemporaryFile(suffix='.png') as plate:
+    blend = min(cut.get('blend', .25), length / 8)  # the end dissolves into the start, so a take loops without a jump
+    with tempfile.NamedTemporaryFile(suffix='.png') as plate, tempfile.NamedTemporaryFile(suffix='.mkv') as loop:
         name_plate(project, (size[0], bar), type_size, inset, phone).save(plate.name)
         graph = (f'[0:v]{framed(cut["crop"], size)},setpts=PTS-STARTPTS,split[a][b];'
                  f'[a]trim={blend}:{length},setpts=PTS-STARTPTS[body];[b]trim=0:{blend},setpts=PTS-STARTPTS[head];'
@@ -79,7 +106,8 @@ def tile(recordings, clip, phone, out):
                  f'[tall][plate]overlay=0:{size[1]}')
         crf = min(63, project.get('crf', 36) + 20 * phone)
         ffmpeg('-ss', cut['at'], '-t', length, '-i', recording(recordings, clip), '-i', plate.name,
-               '-filter_complex', graph, *av1(crf), out, stderr=subprocess.PIPE)
+               '-filter_complex', graph, *LOSSLESS, loop.name, stderr=subprocess.PIPE)
+        encode(loop.name, round(cut['start'] * FPS) if 'start' in cut else calmest(loop.name), crf, out)
 
 
 def film(recordings, phone, out):
@@ -111,8 +139,9 @@ def film(recordings, phone, out):
                 yield frame if phone else frame.transpose(1, 0, 2)
 
     width, height = (breadth, length) if phone else (length, breadth)
+    loop = tempfile.NamedTemporaryFile(suffix='.mkv')
     encoder = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{width}x{height}', '-r', str(FPS), '-i', '-',
-                                '-vf', 'scale=out_color_matrix=bt709:out_range=tv', *map(str, av1(FILM['crf'][phone])), str(out)], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                                '-vf', 'scale=out_color_matrix=bt709:out_range=tv', *map(str, LOSSLESS), loop.name], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     first = frames(FILM['shots'][opening_order[0]])
     opening = [next(first).copy() for _ in range(move)]  # shown as the film wraps round
     current = first
@@ -142,6 +171,7 @@ def film(recordings, phone, out):
     encoder.stdin.close()
     if encoder.wait():
         raise RuntimeError('film encode failed')
+    encode(loop.name, hold // 2, FILM['crf'][phone], out)
 
 
 def publish(name, suffix, data):
